@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fewzan Abdulkerim — Portfolio
+
+Personal portfolio and case study site built with **Next.js 16**, **Tailwind CSS v4**, and **Framer Motion**.
+
+## Sections
+
+- **Hero** — Animated terminal typewriter, availability badge, CTA buttons
+- **About** — Bio, stats counters, philosophy, GitHub/LinkedIn links
+- **Projects** — Filterable bento grid with 5 case studies, per-project detail pages
+- **Skills** — Domain cards (Backend, Blockchain, Frontend, Infrastructure)
+- **Experience** — Timeline with expandable entries, stats card
+- **Contact** — Form with react-hook-form + zod validation, emailjs integration
+
+## Interactive Features
+
+- **Custom Cursor** — Two-layer dot + ring with `mix-blend-mode: difference`, hover/click/text states, label system (auto-disabled on touch)
+- **Command Palette** — `Ctrl+K` / `Cmd+K` palette with 13 commands (navigation, social, actions, theme toggle), fuzzy filter, keyboard navigation
+- **Loading Screen** — Animated overlay with pulsing logo, progress bar, cycling status text
+- **Page Transitions** — Fade + slide-up on route change
+- **Scroll Progress** — Spring-animated 2px gradient bar
+- **Dark/Light Mode** — System-aware with `next-themes`, `attribute="class"`, default dark
+
+## Case Studies
+
+Each project page (`/projects/[id]`) includes:
+
+| Project | Stack |
+|---|---|
+| **Nebula Blockchain** | Rust, P2P, PoW, UTXO |
+| **AllCan Platform** | NestJS, PostgreSQL, Next.js, Docker |
+| **School Management System** | NestJS, Prisma, PostgreSQL, RBAC |
+| **Factory Management System** | NestJS, Next.js, Prisma, 11 roles |
+| **Multi-Tenant E-Commerce** | NestJS, Prisma, Stripe, ISR |
+
+Case study layout: hero block → problem → approach → technical breakdown → challenges → results → learnings → sticky sidebar with tech stack + links → related projects.
+
+## Tech Stack
+
+- **Framework** — Next.js 16.2.9 (App Router, Turbopack)
+- **Styling** — Tailwind CSS v4 (`@theme` directives, no JS config)
+- **Animation** — Framer Motion 12 (scroll, layout, spring, staggered)
+- **UI** — shadcn/ui (base-nova), lucide-react (icons)
+- **Forms** — react-hook-form + zod
+- **Email** — @emailjs/browser
+- **Theme** — next-themes (class-based dark mode)
+- **Fonts** — Inter (body), Space Grotesk (display), via Google Fonts CSS import
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun run build
+```
 
-## Learn More
+All routes are statically generated (`generateStaticParams` for project pages). OG image uses edge runtime.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+├── globals.css          # Tailwind v4 theme, utilities, CSS variables
+├── layout.tsx           # Server layout with metadata export
+├── sitemap.ts           # Auto-generated sitemap.xml
+├── robots.ts            # Auto-generated robots.txt
+├── opengraph-image.tsx  # Dynamic OG image (edge runtime)
+├── projects/[id]/
+│   ├── page.tsx         # Dynamic project detail page
+│   └── not-found.tsx    # 404 for unknown projects
+components/
+├── ClientLayout.tsx     # Client wrapper (cursor, palette, navbar, etc.)
+├── layout/              # Navbar, Footer
+├── sections/            # Hero, About, Projects, Skills, Experience, Contact, ProjectDetail
+└── ui/                  # CustomCursor, CommandPalette, LoadingScreen, PageTransition, ScrollProgress
+lib/
+├── data.ts              # Project type definitions + 5 case studies
+└── utils.ts             # cn() helper
+hooks/
+└── useSmoothScroll.ts   # Scroll-to hook with navbar offset
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment Variables (optional)
 
-## Deploy on Vercel
+```
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Only needed for contact form email submission.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Tested on Vercel. Compatible with all Next.js hosting platforms. No special configuration required.
