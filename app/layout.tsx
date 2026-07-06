@@ -3,7 +3,7 @@ import ClientLayout from "@/components/ClientLayout";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fewzan.dev"),
+  metadataBase: new URL("https://porfolio-phi-dusky.vercel.app"),
   title: {
     default: "Fewzan Abdulkerim — Full-Stack & Blockchain Engineer",
     template: "%s | Fewzan Abdulkerim",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://fewzan.dev",
+    url: "https://porfolio-phi-dusky.vercel.app",
     siteName: "Fewzan Abdulkerim Portfolio",
     title: "Fewzan Abdulkerim — Full-Stack & Blockchain Engineer",
     description:

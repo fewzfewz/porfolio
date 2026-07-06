@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [],
       },
     ],
-    sitemap: "https://fewzan.dev/sitemap.xml",
-    host: "https://fewzan.dev",
+    sitemap: "https://porfolio-phi-dusky.vercel.app/sitemap.xml",
+    host: "https://porfolio-phi-dusky.vercel.app",
   };
 }

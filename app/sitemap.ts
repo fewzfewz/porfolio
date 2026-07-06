@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { projects } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://fewzan.dev";
+  const baseUrl = "https://porfolio-phi-dusky.vercel.app";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
