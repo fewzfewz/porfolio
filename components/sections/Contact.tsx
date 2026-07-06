@@ -48,8 +48,8 @@ const CONTACT_CARDS: Array<{
   {
     icon: <Mail className="h-[18px] w-[18px]" />,
     label: "Email",
-    value: "fewzan@example.com",
-    href: "mailto:fewzan@example.com",
+    value: "fewzfewzan@gmail.com",
+    href: "mailto:fewzfewzan@gmail.com",
     iconBg: "rgba(6,182,212,0.1)",
     iconBorder: "rgba(6,182,212,0.2)",
     iconColor: "#06b6d4",
@@ -100,15 +100,16 @@ export default function Contact() {
     setIsSubmitting(true);
     try {
       await emailjs.send(
-        "YOUR_SERVICE_ID",
-        "YOUR_TEMPLATE_ID",
+        "service_06hx5pe",
+        "template_6o7a2p9",
         {
           from_name: data.name,
           from_email: data.email,
-          subject: data.subject,
+          to_email: "fewzfewzan@gmail.com",
+          title: data.subject,
           message: data.message,
         },
-        "YOUR_PUBLIC_KEY",
+        "VpvV-kcW8yu3NwMOs",
       );
       setSubmitStatus("success");
       reset();

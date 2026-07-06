@@ -11,6 +11,7 @@ const TABS = [
   { label: "All", value: "all" },
   { label: "Blockchain", value: "blockchain" },
   { label: "Full-Stack", value: "fullstack" },
+  { label: "SaaS", value: "saas" },
   { label: "Systems", value: "systems" },
 ] as const;
 
@@ -18,6 +19,7 @@ const CATEGORY_STYLES: Record<string, { text: string; border: string; bg: string
   blockchain: { text: "text-cyan-400", border: "border-cyan-500/20", bg: "bg-cyan-500/10" },
   fullstack: { text: "text-violet-400", border: "border-violet-500/20", bg: "bg-violet-500/10" },
   systems: { text: "text-emerald-400", border: "border-emerald-500/20", bg: "bg-emerald-500/10" },
+  saas: { text: "text-blue-400", border: "border-blue-500/20", bg: "bg-blue-500/10" },
 };
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -69,7 +71,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div
         className={`absolute top-4 left-4 z-10 inline-flex items-center rounded-full px-3 py-1 text-xs font-sans border ${CATEGORY_STYLES[project.category].bg} ${CATEGORY_STYLES[project.category].text} ${CATEGORY_STYLES[project.category].border}`}
       >
-        {project.category === "fullstack" ? "Full-Stack" : project.category.charAt(0).toUpperCase() + project.category.slice(1)}
+        {project.category === "fullstack" ? "Full-Stack" : project.category === "saas" ? "SaaS" : project.category.charAt(0).toUpperCase() + project.category.slice(1)}
       </div>
 
       <div className="absolute top-4 right-4 z-10 flex gap-1">

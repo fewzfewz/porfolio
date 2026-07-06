@@ -26,11 +26,12 @@ Each project page (`/projects/[id]`) includes:
 
 | Project | Stack |
 |---|---|
+| **EduOS — Multi-Tenant School Management** | .NET 10, PostgreSQL, Next.js, React Native, Redis |
+| **AlFerid — Hifz & School Management** | Express, MySQL, Next.js, Socket.io |
 | **Nebula Blockchain** | Rust, P2P, PoW, UTXO |
 | **AllCan Platform** | NestJS, PostgreSQL, Next.js, Docker |
 | **School Management System** | NestJS, Prisma, PostgreSQL, RBAC |
 | **Factory Management System** | NestJS, Next.js, Prisma, 11 roles |
-| **Multi-Tenant E-Commerce** | NestJS, Prisma, Stripe, ISR |
 
 Case study layout: hero block → problem → approach → technical breakdown → challenges → results → learnings → sticky sidebar with tech stack + links → related projects.
 

@@ -21,6 +21,7 @@ const CATEGORY_STYLES: Record<string, { text: string; border: string; bg: string
   blockchain: { text: "text-cyan-400", border: "border-cyan-500/20", bg: "bg-cyan-500/10" },
   fullstack: { text: "text-violet-400", border: "border-violet-500/20", bg: "bg-violet-500/10" },
   systems: { text: "text-emerald-400", border: "border-emerald-500/20", bg: "bg-emerald-500/10" },
+  saas: { text: "text-blue-400", border: "border-blue-500/20", bg: "bg-blue-500/10" },
 };
 
 const STATUS_CONFIG: Record<string, { dot: string; label: string }> = {
@@ -78,7 +79,9 @@ export default function ProjectDetail({
               >
                 {project.category === "fullstack"
                   ? "Full-Stack"
-                  : project.category.charAt(0).toUpperCase() + project.category.slice(1)}
+                  : project.category === "saas"
+                    ? "SaaS"
+                    : project.category.charAt(0).toUpperCase() + project.category.slice(1)}
               </span>
 
               <span
@@ -385,7 +388,9 @@ export default function ProjectDetail({
                   <span className={`text-sm font-sans ${catStyle.text}`}>
                     {project.category === "fullstack"
                       ? "Full-Stack"
-                      : project.category.charAt(0).toUpperCase() + project.category.slice(1)}
+                      : project.category === "saas"
+                        ? "SaaS"
+                        : project.category.charAt(0).toUpperCase() + project.category.slice(1)}
                   </span>
                 </div>
               </div>
@@ -532,7 +537,9 @@ export default function ProjectDetail({
                       >
                         {r.category === "fullstack"
                           ? "Full-Stack"
-                          : r.category.charAt(0).toUpperCase() + r.category.slice(1)}
+                          : r.category === "saas"
+                            ? "SaaS"
+                            : r.category.charAt(0).toUpperCase() + r.category.slice(1)}
                       </span>
                       <div>
                         <h3

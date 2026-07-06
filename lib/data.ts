@@ -15,7 +15,7 @@ export type Project = {
   description: string;
   tech: string[];
   techDetails: TechDetail[];
-  category: "blockchain" | "fullstack" | "systems";
+  category: "blockchain" | "fullstack" | "systems" | "saas";
   liveUrl?: string;
   githubUrl?: string;
   image?: string;
@@ -35,6 +35,81 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "alferid",
+    title: "AlFerid — Hifz & School Management Platform",
+    tagline: "Built a full-stack platform for Quran center operations — memorization tracking, payments, and multi-role access for families and staff.",
+    description: "Designed and shipped AlFerid, a production school management system tailored to Hifz (Quran memorization) centers. The platform covers academic progress, attendance, finance, dormitory, health, and parent communication — with real-time notifications and Ethiopian payment integrations.",
+    tech: ["Express", "MySQL", "Next.js", "Socket.io", "TypeScript"],
+    techDetails: [
+      {
+        name: "Express + TypeScript",
+        reason: "Lightweight, module-based backend where each domain (academic, attendance, payment, etc.) owns its routes, controller, service, and repository — kept the API surface clear as features grew."
+      },
+      {
+        name: "MySQL",
+        reason: "Relational schema with explicit SQL migrations for students, families, teachers, dorm allocations, and payment ledgers. Foreign keys and joins matter when every student ties to multiple roles and records."
+      },
+      {
+        name: "Next.js 16 (App Router)",
+        reason: "Dashboard routes grouped by domain, server-side auth via NextAuth v5, and client components for interactive forms — student profiles, academic entry, and finance flows."
+      },
+      {
+        name: "Socket.io",
+        reason: "Real-time in-app notifications and live communication channels so teachers and families see updates without polling."
+      },
+      {
+        name: "TypeScript (full stack)",
+        reason: "Shared typing discipline across 15+ backend modules and a large frontend — fewer runtime surprises when academic DTOs and payment payloads cross the wire."
+      }
+    ],
+    category: "fullstack",
+    githubUrl: "https://github.com/allcantech/Al-Ferid-hifz",
+    featured: true,
+    size: "large",
+    gradient: "from-emerald-500/20 to-indigo-500/20",
+    status: "live",
+    year: "2024 — Present",
+    role: "Full-Stack Developer — Architecture, Backend, Frontend, Integrations",
+    problem: "Surur Quran Center needed more than a generic school ERP. Teachers track daily Sabaq and Murajaah by surah and ayah, parents expect instant progress updates, and staff juggle dormitory, health, food, discipline, and tuition across seven distinct user roles — all in a multilingual environment (English, Arabic, Amharic).",
+    approach: "Modeled the domain around Hifz-specific workflows first — Sabaq entries, Juz milestones, HIFZ/READING competitions — then layered standard school operations on top. Built the Express API with a repository pattern per module, wired Socket.io for live notifications, and integrated Chapa and Telebirr for local payment rails. Parents get Telegram alerts on every Sabaq update; staff get a permission-gated dashboard with trilingual UI.",
+    sections: [
+      {
+        title: "Hifz Academic Engine",
+        content: "Core academic module tracks Sabaq (new memorization) and Murajaah (revision) by surah, ayah range, mistake count, and milestone flags. Teachers log entries from the dashboard; the system auto-notifies linked family accounts via Telegram with formatted progress summaries. Competition tooling supports HIFZ and READING categories with Juz-range student filtering and judge scoring."
+      },
+      {
+        title: "Multi-Role Access Control",
+        content: "Seven roles — Super Admin, Admin, Teacher, Student, Family, Accountant, Nurse — each mapped to granular permissions (user:view, academic:grade, finance:approve, etc.). JWT auth middleware validates tokens and checks role membership per route; the frontend mirrors the same permission constants so sidebar navigation and page access stay in sync with the API."
+      },
+      {
+        title: "Real-Time Communication & Notifications",
+        content: "Socket.io powers in-app notification delivery and communication rooms. Telegram bot integration lets parents link their account, receive Sabaq updates and payment reminders, and authenticate via Telegram initData. Notification schema is ensured at startup; cron jobs handle tuition reminders and overdue payment checks."
+      },
+      {
+        title: "School Operations Suite",
+        content: "Beyond academics: attendance with leave requests, dormitory room allocation, food inventory and meal scheduling, student health records, discipline incident tracking, finance/invoicing, and printable student reports with QR codes and barcodes. Action-audit middleware logs every API request with user, path, status, and sanitized body for traceability."
+      },
+      {
+        title: "Trilingual Frontend",
+        content: "Locale files for English, Arabic, and Amharic across dashboard, academic, finance, attendance, and profile modules. React Query caches API state; React Hook Form + Zod validate complex academic and user-creation forms. Dark mode, Framer Motion landing page, and print-optimized academic report layouts."
+      }
+    ],
+    results: [
+      "Production platform serving Surur Quran Center with real students, teachers, and families",
+      "Daily Sabaq/Murajaah tracking with automated parent Telegram notifications",
+      "Integrated Chapa and Telebirr payment flows for Ethiopian tuition collection",
+      "15+ backend domain modules with consistent repository/service/controller structure",
+      "Trilingual UI (EN / AR / AM) across major dashboard sections"
+    ],
+    challenges: [
+      "Modeling Hifz-specific data (Sabaq types, Juz milestones, competition scoring) on top of a flexible-enough schema for non-Quran subjects",
+      "Keeping seven roles and 40+ permissions consistent between Express middleware and Next.js client guards",
+      "Telegram notification delivery is fire-and-forget — debugging missed parent alerts required careful logging around chat ID linking",
+      "Evolving the MySQL schema incrementally via ensure-scripts rather than a single migration tool"
+    ],
+    learnings: "Domain-specific software beats generic ERP when the users' daily workflow is unique — building Sabaq tracking first made every other module feel like an extension, not a bolt-on. Parent engagement through Telegram outperformed in-app-only notifications for this audience. The main architectural debt is schema evolution without a formal migration runner — fine for a single deployment, but the next growth phase needs Prisma or Flyway-style migrations."
+  },
   {
     id: "nebula",
     title: "Nebula Blockchain",
@@ -76,7 +151,7 @@ export const projects: Project[] = [
     featured: true,
     size: "large",
     gradient: "from-cyan-500/20 to-violet-500/20",
-    status: "completed",
+    status: "in-progress",
     year: "2023",
     role: "Solo Engineer — Architecture, Implementation, Research",
     problem:
@@ -156,7 +231,7 @@ export const projects: Project[] = [
     ],
     category: "fullstack",
     githubUrl: "https://github.com/fewzfewz",
-    image: "/projects/allcan.png",
+    // image: "/projects/allcan.png",
     featured: true,
     size: "large",
     gradient: "from-violet-500/20 to-pink-500/20",
@@ -199,83 +274,90 @@ export const projects: Project[] = [
       "Technical leadership is as much about communication as code. The best architecture decision I made was domain modeling before coding. The worst was underestimating how much time production debugging takes without proper logging in place from day one.",
   },
   {
-    id: "school-mgmt",
-    title: "School Management System",
-    tagline:
-      "Multi-tenant platform for schools with 8+ distinct user roles.",
-    description:
-      "A complex multi-tenant school management system built with NestJS and Prisma covering student registration, parent linking, and role-based workflows.",
-    tech: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "JWT", "RBAC"],
+    id: "eduos",
+    title: "EduOS — Multi-Tenant School Management SaaS",
+    tagline: "Built a production multi-tenant platform powering schools from nursery to university — isolated databases, role-based dashboards, Ethiopian payment rails, and a trilingual portal for students, parents, and staff.",
+    description: "Designed and shipped EduOS, a multi-tenant school management SaaS serving the Ethiopian education market. Every registered school gets an auto-provisioned PostgreSQL database with Row-Level Security, a customizable academic structure, and seven integrated portals — admin, teacher, student, parent, accountant, nurse, and superadmin. Covers academics, attendance, finance, library, HR, certificates, and communication with JWT auth, Redis caching, and real-time notifications.",
+    tech: [".NET 10", "PostgreSQL", "Next.js 16", "React Native", "TypeScript", "Redis"],
     techDetails: [
       {
-        name: "NestJS",
-        reason:
-          "Module system maps naturally to school domain boundaries — HR, Registrar, Finance each become isolated modules.",
+        name: ".NET 10 + Clean Architecture",
+        reason: "Four-layer clean architecture (Domain, Application, Infrastructure, WebApi) kept concerns isolated across 17 feature modules and a separate Grading module. Repository pattern, mediator-free, with explicit dependency injection wiring — scalable without framework lock-in."
       },
       {
-        name: "Prisma",
-        reason:
-          "Complex relational data — students linked to parents, enrolled in classes, assigned to teachers — needed type-safe queries.",
+        name: "PostgreSQL 16 + Row-Level Security",
+        reason: "Hybrid database strategy — a platform DB for tenants, subscriptions, and feature flags, plus one PostgreSQL database per school. RLS at the connection level enforces tenant isolation even if a query leaks across boundaries. EF Core global query filters provide the application-layer safety net."
       },
       {
-        name: "JWT + Cookies",
-        reason:
-          "HttpOnly cookie-based JWT for security — prevents XSS token theft that localStorage-based auth is vulnerable to.",
+        name: "Next.js 16 (App Router)",
+        reason: "Dashboard routes grouped by domain (academics, finance, library, HR) with server-side auth via edge middleware. Dynamic `[schoolCode]` routing for multi-tenant URLs, role-gated sidebar navigation, and React Query for API state across 30+ pages."
       },
       {
-        name: "RBAC",
-        reason:
-          "8 distinct roles with different permissions required a systematic access control approach, not ad-hoc if statements.",
+        name: "React Native + Expo",
+        reason: "Cross-platform mobile app for parents and students sharing the same API contract as the web dashboard. Auth tokens and session logic mirror the frontend so users switch devices seamlessly."
       },
       {
-        name: "Next.js App Router",
-        reason:
-          "Server components for data-heavy admin dashboards, client components for interactive forms and real-time updates.",
+        name: "Redis + Hybrid Caching",
+        reason: "Per-school database connection strings cached with 30-minute TTL. Avoids re-resolving the tenant-to-database mapping on every request across a fleet of instances."
       },
+      {
+        name: "TypeScript + C# (full stack)",
+        reason: "Shared DTO discipline between a statically typed backend and a typed frontend. Auto-generated API client patterns kept frontend service calls in sync with backend contracts across 18 service modules."
+      }
     ],
-    category: "fullstack",
-    githubUrl: "https://github.com/fewzfewz",
-    image: "/projects/school-mgmt.png",
+    category: "saas",
+    githubUrl: "",
     featured: true,
-    size: "medium",
-    gradient: "from-emerald-500/20 to-cyan-500/20",
-    status: "in-progress",
-    year: "2024 — Present",
-    role: "Solo Full-Stack Engineer — Architecture, Backend, Frontend, Database Design",
-    problem:
-      "School administration involves deeply interconnected workflows across multiple departments — HR manages staff, Registrar manages students, Finance manages fees, teachers manage grades. Most school systems either oversimplify these relationships or create data silos between departments.",
-    approach:
-      "Modeled the entire school domain before starting — every entity, relationship, and workflow mapped on paper first. Built a multi-tenant architecture so the same system can serve multiple schools with complete data isolation. Each role gets a tailored interface showing only what they need.",
+    size: "large",
+    gradient: "from-blue-500/20 to-violet-500/20",
+    status: "live",
+    year: "2025 — Present",
+    role: "Full-Stack Developer — Architecture, Backend, Frontend, Mobile, DevOps",
+    problem: "Ethiopian schools run on spreadsheets, paper registers, and fragmented apps. A nursery, a primary school, and a university each need different academic structures — grade levels, subjects, exam types, grading rules — but share common needs: attendance, fee collection, library, HR, and parent communication. Generic ERPs force schools into rigid molds; single-tenant apps don't scale across institutions.",
+    approach: "Designed a two-tier database architecture — a platform database for tenant management and subscriptions, then one PostgreSQL database per school provisioned on registration. Each school's database mirrors the same schema, but data never crosses tenant boundaries (enforced by EF Core global query filters and PostgreSQL RLS). Built the backend in .NET 10 layered as Domain, Application, Infrastructure, and WebApi, with 17 feature modules plus a dedicated Grading module for term-based assessment, GPA calculation, and report cards. The Next.js frontend uses `[schoolCode]` dynamic routing so each school gets its own branded URL space, with role-based navigation mapped to permissions. Mobile apps in React Native cover the parent and student experience. Stripe + Chapa handle payments; Redis caches tenant connection strings; Docker Compose ties it all together for single-command deployment.",
     sections: [
       {
-        title: "Multi-Tenant Architecture",
-        content:
-          "Each school is a tenant with completely isolated data. Tenant context is injected at the request level via a NestJS middleware that reads the subdomain or tenant ID from the JWT. Every Prisma query is automatically scoped to the current tenant — no cross-tenant data leakage is possible by design.",
+        title: "Multi-Tenant Infrastructure",
+        content: "Schools register via a self-service onboarding flow. The platform provisions a dedicated PostgreSQL database, runs all migrations via EF Core, seeds default academic structures (grade levels, subjects, grading rules based on school type), and caches the connection string in Redis. Every API request passes through TenantMiddleware, which resolves the tenant from the URL, header, or subdomain and sets the tenant context. EF Core global query filters auto-scope all queries by TenantId; PostgreSQL RLS via RlsDbConnectionInterceptor provides database-level enforcement as a second layer."
       },
       {
-        title: "Student & Parent Registration Flow",
-        content:
-          "HR registers a student and generates temporary credentials. The student uses these to log in and complete their profile. Parents are then linked via an invitation system — HR generates a parent invite code tied to the student record. The parent registers using that code, and the link is established. Temporary credentials expire after first use.",
+        title: "Role-Based Access & Permissions",
+        content: "Seven school-level roles plus platform SuperAdmin, each with granular permission claims mapped at the API and frontend levels. JWT tokens carry user ID, role, tenant ID, school ID, and a comma-separated permission list. The API validates permissions per endpoint via custom authorization policies; the frontend edge middleware parses the session cookie to block unauthorized route access before any React code loads. SuperAdmin impersonation lets platform staff troubleshoot school issues without sharing credentials."
       },
       {
-        title: "Role-Based Dashboards",
-        content:
-          "Each of the 8 roles gets a completely different dashboard experience built from shared components but with role-specific data and actions. The Registrar sees enrollment pipelines. HR sees staff records and onboarding. A student sees their schedule and grades. Navigation itself is role-aware — menu items are generated from the authenticated user's role permissions.",
+        title: "Academic & Grading Engine",
+        content: "The Grading module (separate bounded context with its own DbContext) handles multi-term academic calendars, configurable assessment types with weightages, grade scales and boundaries, and a publish workflow. Teachers record assessments; the system calculates term totals and GPAs automatically. Report cards render with grade history charts via Recharts. The module includes AssessmentLockGuard to prevent edits after publishing, and ClassroomOwnershipGuard so teachers only see their own sections."
       },
+      {
+        title: "School Operations Suite",
+        content: "Beyond academics: attendance with bulk submission and CSV export, section management with auto-assignment and student moves, library with catalog/borrowing/reviews/wishlists, HR with departments/leave/training/performance appraisals/discipline, finance with fee structures/transactions/payment receipts/outstanding balances, certificate template-based issuance, student medical and discipline records, timetable scheduling with substitute management, and targeted announcements. An audit service logs every state change for compliance."
+      },
+      {
+        title: "Trilingual Web & Mobile Portals",
+        content: "Locale files support English, Arabic, and Amharic across the dashboard, with school-level locale preference. Parents and students get dedicated portals (web + React Native mobile) to view grades, attendance, timetable, fee status, and announcements — no login required beyond their school code and credentials. The mobile apps share the same API and auth flow as the web dashboard."
+      },
+      {
+        title: "Payment Integrations & Subscription Billing",
+        content: "Stripe SDK handles international card payments on the frontend; Chapa integration runs on the backend for Ethiopian local payments (telebirr, bank transfer). Schools collect tuition via fee structures. The platform itself monetizes via subscription plans with feature flags — schools on lower tiers lose access to advanced modules (grading, library, HR) when their plan expires, enforced by LicenseMiddleware."
+      }
     ],
     results: [
-      "8 fully functional user roles with isolated permissions and dashboards",
-      "Student-parent account linking system working end-to-end",
-      "Temporary credential generation and expiry system implemented",
-      "Multi-tenant data isolation verified across school boundaries",
+      "Multi-tenant platform ready for production deployment with Docker Compose",
+      "Auto-provisioning: each registered school gets an isolated PostgreSQL database with full schema and seed data",
+      "35+ EF Core migrations covering the platform schema and 51 domain entities",
+      "30+ dashboard pages across admin, superadmin, student, and parent portals",
+      "React Native mobile apps for parent and student with shared API contract",
+      "Stripe + Chapa dual payment integration for Ethiopian and international transactions",
+      "Row-Level Security enforced at the PostgreSQL connection level across tenant databases"
     ],
     challenges: [
-      "Designing a permission system flexible enough for 8 roles without becoming unmaintainable",
-      "The student-parent linking flow required careful state management across multiple steps",
-      "Multi-tenant query scoping required a custom Prisma middleware to apply tenant filters globally",
+      "Hybrid database architecture (platform DB + per-school DBs) added complexity in tenant resolution and connection management — solved with Redis-backed connection string caching and a DatabaseProvisioner that runs migrations on each school database at startup",
+      "Keeping 7 roles and dozens of permissions in sync between .NET authorization policies and Next.js route guards required a shared permission manifest and edge middleware that validates access before page load",
+      "Grading workflows (terms, weightages, grade scales, publish locking) are inherently stateful — the AssessmentLockGuard and ClassroomOwnershipGuard pattern emerged after an early beta where teachers accidentally overwrote published grades",
+      "Multi-tenancy debugging is hard — RLS + global query filters + middleware make it nearly impossible for a query to leak, but diagnosing a missing result often means checking all three layers",
+      "No formal monorepo tooling — apps/frontend, apps/mobile, apps/backend grew independently. Shared DTOs live in packages/shared but keeping them in sync across C# and TypeScript boundaries is manual"
     ],
-    learnings:
-      "Complex role systems need to be designed at the data model level, not bolted on afterward. The biggest win was modeling tenant isolation in the Prisma schema from day one — adding it later would have required rewriting every query in the codebase.",
+    learnings: "A hybrid database model (platform + per-tenant DBs) gives stronger isolation than shared-schema multi-tenancy, but the operational cost of running 50 databases vs. 50 schemas in one DB is real — automated provisioning and backup tooling are non-negotiable. Clean Architecture with explicit module boundaries paid off as the feature set grew past 15 modules; the Grading module could be developed and tested independently. The biggest unlock was the edge middleware auth pattern: blocking unauthorized routes before React hydration means school staff never see a flash of a forbidden page, and the middleware code stays under 100 lines."
   },
   {
     id: "factory-mgmt",
@@ -355,85 +437,6 @@ export const projects: Project[] = [
     ],
     learnings:
       "This project taught me that requirements analysis is as important as implementation. Spending two weeks mapping all 11 roles and their workflows before writing code prevented major rework later. The state machine pattern for production stages was the most elegant solution I found to a genuinely hard modeling problem.",
-  },
-  {
-    id: "ecommerce",
-    title: "Multi-Tenant E-Commerce",
-    tagline:
-      "A multi-vendor e-commerce platform with complete vendor isolation.",
-    description:
-      "Multi-tenant e-commerce backend supporting multiple vendors with isolated catalogs, order management, and payment processing.",
-    tech: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "Stripe"],
-    techDetails: [
-      {
-        name: "NestJS",
-        reason:
-          "Vendor isolation logic needed to be applied consistently across every route — NestJS guards made this systematic.",
-      },
-      {
-        name: "Stripe",
-        reason:
-          "Handles payment complexity — card processing, refunds, and webhook events — so the application layer stays focused on business logic.",
-      },
-      {
-        name: "Prisma",
-        reason:
-          "Vendor-scoped queries needed to be enforced at the ORM level to prevent data leakage between vendor accounts.",
-      },
-      {
-        name: "PostgreSQL",
-        reason:
-          "Order data requires ACID transactions — a payment and order creation must succeed or fail together, never partially.",
-      },
-      {
-        name: "Next.js",
-        reason:
-          "Storefront pages are mostly static with dynamic product data — Next.js ISR kept pages fast without rebuilding on every request.",
-      },
-    ],
-    category: "fullstack",
-    githubUrl: "https://github.com/fewzfewz",
-    image: "/projects/ecommerce.png",
-    featured: false,
-    size: "small",
-    gradient: "from-blue-500/20 to-cyan-500/20",
-    status: "completed",
-    year: "2023",
-    role: "Solo Full-Stack Engineer",
-    problem:
-      "Building an e-commerce platform where multiple vendors can sell independently under one roof — each with their own product catalog, orders, and analytics — without any vendor being able to see or affect another vendor's data.",
-    approach:
-      "Vendor isolation was the architectural priority. Every database query is scoped to the authenticated vendor's ID. Stripe Connect handles payment routing so vendor payouts are automatic. The storefront is a separate Next.js app consuming the backend API — clean separation between vendor admin and customer-facing interfaces.",
-    sections: [
-      {
-        title: "Vendor Isolation",
-        content:
-          "Each vendor account has a unique ID that is embedded in their JWT. A NestJS guard extracts this vendor ID and attaches it to every request. Every service method that touches vendor data accepts the vendor ID as a mandatory parameter — making it structurally impossible to query another vendor's data accidentally.",
-      },
-      {
-        title: "Order Management",
-        content:
-          "Orders are created in a database transaction that simultaneously reduces inventory, creates the order record, and initiates the Stripe payment intent. If any step fails, the entire transaction rolls back. This prevents the classic e-commerce bug of charging a customer for an item that is out of stock.",
-      },
-      {
-        title: "Storefront & Catalog",
-        content:
-          "Product catalog pages use Next.js Incremental Static Regeneration — pages are pre-built at deploy time and regenerated in the background when product data changes. This keeps storefront pages fast for customers without requiring a full rebuild on every product update.",
-      },
-    ],
-    results: [
-      "Multi-vendor platform with complete data isolation between vendors",
-      "Order creation with atomic inventory deduction and payment initiation",
-      "Stripe payment integration with webhook handling for order status updates",
-      "ISR-powered storefront with fast page loads",
-    ],
-    challenges: [
-      "Stripe Connect setup for automatic vendor payouts was more complex than standard Stripe integration",
-      "Atomic order creation required careful Prisma transaction design",
-      "ISR cache invalidation when a vendor updates their product catalog",
-    ],
-    learnings:
-      "Data isolation in multi-tenant systems needs to be enforced at every layer — the guard, the service, and the ORM query. Relying on any single layer to enforce it is a security risk. Defense in depth applies to data access, not just authentication.",
   },
 ];
 

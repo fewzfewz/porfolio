@@ -303,7 +303,7 @@ export default function Experience() {
                 {[
                   { label: "Currently", value: "Open to Remote", color: "#06b6d4" },
                   { label: "Based in", value: "Addis Ababa, ET", color: "#cbd5e1" },
-                  { label: "Experience", value: "3+ Years", color: "#cbd5e1" },
+                  { label: "Experience", value: "2+ Years", color: "#cbd5e1" },
                 ].map((row, i) => (
                   <div
                     key={row.label}
