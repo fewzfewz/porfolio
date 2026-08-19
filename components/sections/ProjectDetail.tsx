@@ -1,41 +1,242 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   ExternalLink,
   GitBranch,
-  CheckCircle,
+  CheckCircle2,
   Quote,
   User,
   Calendar,
-  Tag,
+  Layers,
+  Cpu,
+  Server,
+  Database,
+  ArrowRight,
+  ShieldCheck,
+  Zap,
+  Sparkles,
+  Terminal,
+  Activity,
+  Award,
 } from "lucide-react";
 import Link from "next/link";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import type { Project } from "@/lib/data";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import Magnetic from "@/components/ui/Magnetic";
 
-const CATEGORY_STYLES: Record<string, { text: string; border: string; bg: string }> = {
-  blockchain: { text: "text-cyan-400", border: "border-cyan-500/20", bg: "bg-cyan-500/10" },
-  fullstack: { text: "text-violet-400", border: "border-violet-500/20", bg: "bg-violet-500/10" },
-  systems: { text: "text-emerald-400", border: "border-emerald-500/20", bg: "bg-emerald-500/10" },
-  saas: { text: "text-blue-400", border: "border-blue-500/20", bg: "bg-blue-500/10" },
+const CATEGORY_STYLES: Record<
+  string,
+  { text: string; border: string; bg: string; spotlight: string; icon: React.ReactNode }
+> = {
+  blockchain: {
+    text: "text-cyan-400",
+    border: "border-cyan-500/30",
+    bg: "bg-cyan-500/10",
+    spotlight: "rgba(6, 182, 212, 0.22)",
+    icon: <Cpu className="h-4 w-4 text-cyan-400" />,
+  },
+  fullstack: {
+    text: "text-violet-400",
+    border: "border-violet-500/30",
+    bg: "bg-violet-500/10",
+    spotlight: "rgba(139, 92, 246, 0.22)",
+    icon: <Layers className="h-4 w-4 text-violet-400" />,
+  },
+  systems: {
+    text: "text-emerald-400",
+    border: "border-emerald-500/30",
+    bg: "bg-emerald-500/10",
+    spotlight: "rgba(52, 211, 153, 0.22)",
+    icon: <Server className="h-4 w-4 text-emerald-400" />,
+  },
+  saas: {
+    text: "text-blue-400",
+    border: "border-blue-500/30",
+    bg: "bg-blue-500/10",
+    spotlight: "rgba(59, 130, 246, 0.22)",
+    icon: <Database className="h-4 w-4 text-blue-400" />,
+  },
 };
 
 const STATUS_CONFIG: Record<string, { dot: string; label: string }> = {
-  live: { dot: "bg-green-400", label: "Live" },
-  "in-progress": { dot: "bg-cyan-400", label: "In Progress" },
-  completed: { dot: "bg-slate-400", label: "Completed" },
+  live: { dot: "bg-emerald-400", label: "Production Live" },
+  "in-progress": { dot: "bg-cyan-400", label: "Active Research" },
+  completed: { dot: "bg-indigo-400", label: "Completed & Deployed" },
 };
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" as const },
+  animate: { opacity: 1, y: 0 },
   transition: { duration: 0.5, ease: "easeOut" as const, delay },
 });
+
+function ProjectHeroMockup({ project }: { project: Project }) {
+  if (project.image) {
+    return (
+      <div className="relative w-full aspect-video rounded-3xl overflow-hidden border border-white/10 dark:border-white/10 shadow-2xl bg-slate-950">
+        <Image
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          fill
+          className="object-cover object-top"
+          sizes="(max-width: 1200px) 100vw, 1100px"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-transparent to-transparent opacity-80" />
+      </div>
+    );
+  }
+
+  if (project.id === "alferid") {
+    return (
+      <div className="relative w-full min-h-[380px] md:min-h-[440px] rounded-3xl overflow-hidden border border-emerald-500/30 bg-gradient-to-br from-emerald-950/60 via-slate-950 to-indigo-950/50 p-6 md:p-8 flex flex-col justify-between shadow-2xl">
+        <div className="flex items-center justify-between border-b border-emerald-500/20 pb-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-3 w-3 rounded-full bg-emerald-400 animate-ping" />
+            <span className="font-mono text-sm text-emerald-300 font-semibold tracking-wide">
+              AlFerid Hifz & School Operations Engine
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-mono text-emerald-400 border border-emerald-500/30">
+              Express + Next.js 16
+            </span>
+            <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-mono text-indigo-300 border border-indigo-500/30">
+              Trilingual (EN/AR/AM)
+            </span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5 mb-1.5">
+              <Zap className="h-3.5 w-3.5 text-emerald-400" /> Daily Sabaq Tracker
+            </div>
+            <div className="text-sm font-semibold text-white">Surah Al-Baqarah (Juz 1-2)</div>
+            <div className="text-xs text-emerald-400 mt-1">Automatic parent Telegram sync</div>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5 mb-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" /> Access Control (RBAC)
+            </div>
+            <div className="text-sm font-semibold text-white">7 Roles · 40+ Permissions</div>
+            <div className="text-xs text-cyan-400 mt-1">Granular JWT token middleware</div>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5 mb-1.5">
+              <Activity className="h-3.5 w-3.5 text-indigo-400" /> Payment Rails
+            </div>
+            <div className="text-sm font-semibold text-white">Chapa & Telebirr</div>
+            <div className="text-xs text-indigo-300 mt-1">Tuition ledgers & webhook verify</div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-xs font-mono text-slate-400 pt-3 border-t border-white/10">
+          <span>Active Deployment: Surur Quran Center</span>
+          <span className="text-emerald-400">15+ Backend Domain Modules</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.id === "eduos") {
+    return (
+      <div className="relative w-full min-h-[380px] md:min-h-[440px] rounded-3xl overflow-hidden border border-blue-500/30 bg-gradient-to-br from-blue-950/60 via-slate-950 to-violet-950/50 p-6 md:p-8 flex flex-col justify-between shadow-2xl">
+        <div className="flex items-center justify-between border-b border-blue-500/20 pb-4">
+          <div className="flex items-center gap-3">
+            <Database className="h-4 w-4 text-blue-400" />
+            <span className="font-mono text-sm text-blue-300 font-semibold tracking-wide">
+              EduOS Multi-Tenant Architecture (.NET 10 + PostgreSQL RLS)
+            </span>
+          </div>
+          <span className="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-mono text-blue-300 border border-blue-500/30">
+            51 Domain Entities
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 mb-1">Tenant Isolation</div>
+            <div className="text-sm font-semibold text-white">Per-School DB + Connection Cache</div>
+            <div className="text-xs text-blue-400 mt-1">Redis TTL & RLS Interceptors</div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 mb-1">Grading Engine</div>
+            <div className="text-sm font-semibold text-white">GPA & Weightage Calculator</div>
+            <div className="text-xs text-emerald-400 mt-1">Publish Lock & Section Guards</div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 mb-1">Cross-Platform Apps</div>
+            <div className="text-sm font-semibold text-white">Next.js 16 + React Native</div>
+            <div className="text-xs text-violet-400 mt-1">Shared contract across web & mobile</div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-xs font-mono text-slate-400 pt-3 border-t border-white/10">
+          <span>Dynamic Subdomains: [schoolCode].eduos.app</span>
+          <span className="text-blue-400">Clean Architecture 4-Layer</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.id === "allcan") {
+    return (
+      <div className="relative w-full min-h-[380px] md:min-h-[440px] rounded-3xl overflow-hidden border border-violet-500/30 bg-gradient-to-br from-violet-950/60 via-slate-950 to-pink-950/50 p-6 md:p-8 flex flex-col justify-between shadow-2xl">
+        <div className="flex items-center justify-between border-b border-violet-500/20 pb-4">
+          <div className="flex items-center gap-3">
+            <ShieldCheck className="h-4 w-4 text-violet-400" />
+            <span className="font-mono text-sm text-violet-300 font-semibold tracking-wide">
+              AllCan Platform Core Monorepo (NestJS + Prisma)
+            </span>
+          </div>
+          <span className="rounded-full bg-violet-500/10 px-3 py-1 text-xs font-mono text-violet-300 border border-violet-500/30">
+            Startup Architecture
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 mb-1">System Reliability</div>
+            <div className="text-sm font-semibold text-white">100% Zero Security Incidents</div>
+            <div className="text-xs text-emerald-400 mt-1">Rigorous auth guards & schema tests</div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 mb-1">Data Model</div>
+            <div className="text-sm font-semibold text-white">PostgreSQL + Prisma ORM</div>
+            <div className="text-xs text-cyan-400 mt-1">Automatic type-safe migrations</div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+            <div className="text-xs font-mono text-slate-400 mb-1">Containerization</div>
+            <div className="text-sm font-semibold text-white">Docker Compose Pipeline</div>
+            <div className="text-xs text-violet-300 mt-1">Zero works-on-my-machine friction</div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-xs font-mono text-slate-400 pt-3 border-t border-white/10">
+          <span>Role: Technical Co-Founder & Lead</span>
+          <span className="text-violet-400">Full Lifecycle from Zero to Production</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`relative w-full aspect-video rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br ${project.gradient} p-8 flex items-center justify-center`}>
+      <h3 className="font-display text-3xl font-bold text-white tracking-wide">
+        {project.title}
+      </h3>
+    </div>
+  );
+}
 
 export default function ProjectDetail({
   project,
@@ -50,560 +251,434 @@ export default function ProjectDetail({
   const statusConf = STATUS_CONFIG[project.status];
 
   return (
-    <main className="min-h-screen bg-background overflow-hidden">
-      <div className="max-w-4xl mx-auto px-6">
+    <main className="min-h-screen bg-background relative overflow-hidden pb-24">
+      {/* Background ambient lighting */}
+      <div
+        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 z-0 h-[600px] w-[800px] rounded-full blur-[160px] opacity-20 dark:opacity-25"
+        style={{ background: `radial-gradient(circle, ${catStyle.spotlight} 0%, transparent 70%)` }}
+      />
+
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
+        {/* Navigation Breadcrumb */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="mt-32 mb-12"
+          transition={{ duration: 0.4 }}
+          className="pt-28 pb-8 flex items-center justify-between gap-4 flex-wrap"
         >
           <button
-            onClick={() => router.back()}
-            className="flex items-center gap-2 text-sm font-sans text-slate-400 hover:text-cyan-400 transition-colors duration-150 cursor-pointer"
+            onClick={() => router.push("/#projects")}
+            className="group inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Projects
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+            <span>Back to All Projects</span>
           </button>
+
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
+            <Link href="/" className="hover:text-slate-300 transition-colors">Home</Link>
+            <span>/</span>
+            <Link href="/#projects" className="hover:text-slate-300 transition-colors">Projects</Link>
+            <span>/</span>
+            <span className="text-cyan-400 font-semibold">{project.id}</span>
+          </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          <div className="flex flex-wrap items-start justify-between gap-4">
+        {/* Project Hero Header */}
+        <motion.div {...fadeUp(0.1)} className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <span
-                className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-sans border ${catStyle.bg} ${catStyle.text} ${catStyle.border}`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-mono font-medium border ${catStyle.bg} ${catStyle.text} ${catStyle.border} backdrop-blur-md`}
               >
+                {catStyle.icon}
                 {project.category === "fullstack"
-                  ? "Full-Stack"
+                  ? "Full-Stack System"
                   : project.category === "saas"
-                    ? "SaaS"
-                    : project.category.charAt(0).toUpperCase() + project.category.slice(1)}
+                    ? "Multi-Tenant SaaS"
+                    : project.category === "blockchain"
+                      ? "Blockchain Protocol"
+                      : "Enterprise System"}
               </span>
 
               <span
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-sans text-slate-400"
-                style={{
-                  background: "var(--glass-bg)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid var(--glass-border)",
-                }}
+                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono text-slate-300 border border-white/10 bg-black/40 backdrop-blur-md"
               >
-                <span className={`h-1.5 w-1.5 rounded-full ${statusConf.dot}`} />
+                <span className={`h-2 w-2 rounded-full ${statusConf.dot} animate-pulse`} />
                 {statusConf.label}
               </span>
 
               {project.year && (
-                <span className="text-xs font-sans text-slate-500 ml-1">{project.year}</span>
+                <span className="text-xs font-mono text-slate-400 ml-1">
+                  {project.year}
+                </span>
               )}
             </div>
 
+            {/* Action Buttons */}
             <div className="flex items-center gap-3">
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-sans text-slate-400 hover:text-cyan-400 transition-all duration-150"
-                  style={{
-                    background: "var(--glass-bg)",
-                    backdropFilter: "blur(12px)",
-                    border: "1px solid var(--glass-border)",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(6,182,212,0.3)")}
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)")
-                  }
-                >
-                  <GitBranch className="h-4 w-4" />
-                  View Code
-                </a>
+              {project.githubUrl ? (
+                <Magnetic strength={0.25}>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-mono text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-all duration-200 backdrop-blur-md"
+                  >
+                    <GitBranch className="h-4 w-4" />
+                    <span>View Repository</span>
+                  </a>
+                </Magnetic>
+              ) : (
+                <span className="text-xs font-mono text-slate-500 border border-white/10 px-3 py-1.5 rounded-full bg-white/[0.02]">
+                  Private Client Repository
+                </span>
               )}
+
               {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-sans font-medium"
-                  style={{
-                    background: "#06b6d4",
-                    color: "#0a0f1e",
-                  }}
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  Live Demo
-                </a>
+                <Magnetic strength={0.25}>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-cyan-300 px-5 py-2.5 text-xs font-mono font-semibold text-[#0a0f1e] shadow-lg shadow-cyan-400/25 hover:brightness-110 transition-all duration-200"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    <span>Live Deployment</span>
+                  </a>
+                </Magnetic>
               )}
             </div>
           </div>
 
           <h1
-            className="mt-6 font-display text-4xl md:text-6xl font-bold text-slate-900 dark:text-white"
+            className="font-display text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
             {project.title}
           </h1>
-          <p className="mt-3 text-lg font-sans text-slate-400 leading-relaxed">
+
+          <p className="text-lg md:text-xl font-sans text-slate-400 leading-relaxed max-w-4xl">
             {project.tagline}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-sans text-slate-400"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              <User className="h-3 w-3" />
-              {project.role}
-            </span>
-            {project.year && (
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-sans text-slate-400"
-                style={{
-                  background: "var(--glass-bg)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid var(--glass-border)",
-                }}
-              >
-                <Calendar className="h-3 w-3" />
-                {project.year}
-              </span>
-            )}
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-sans text-slate-400"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              <Tag className="h-3 w-3" />
-              {project.category}
+          {/* Quick Meta chips */}
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono text-slate-300 border border-white/10 bg-white/5 backdrop-blur-md">
+              <User className="h-3.5 w-3.5 text-cyan-400" />
+              <span>{project.role}</span>
             </span>
           </div>
         </motion.div>
 
-        <div
-          className="mt-8 h-px w-full"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, rgba(6,182,212,0.3), transparent)",
-          }}
-        />
-      </div>
-
-      {project.image && (
-        <div className="max-w-4xl mx-auto px-6 mt-8 mb-12">
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden border shadow-2xl shadow-black/50" style={{ borderColor: "var(--glass-border)" }}>
-            <Image
-              src={project.image}
-              alt={`${project.title} screenshot`}
-              fill
-              className="object-cover object-top"
-              sizes="(max-width: 768px) 100vw, 896px"
-              priority
-            />
-            <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#0a0f1e]/60 to-transparent" />
-          </div>
-          <p className="text-xs text-slate-600 text-center mt-3">
-            {project.title} &mdash; {project.tagline}
-          </p>
-        </div>
-      )}
-
-      <div className="max-w-4xl mx-auto px-6 mt-12 lg:grid lg:grid-cols-3 lg:gap-12">
-        <div className="lg:col-span-2 space-y-14">
-          <motion.div {...fadeUp(0)}>
-            <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400">
-              THE PROBLEM
-            </span>
-            <div
-              className="mt-3 pl-5 py-3 border-l-2 border-cyan-500"
-              style={{
-                background: "var(--subtle-bg)",
-              }}
-            >
-              <p className="text-base font-sans text-slate-400 dark:text-slate-300 leading-relaxed">
-                {project.problem}
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.1)}>
-            <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400">
-              THE APPROACH
-            </span>
-            <p className="mt-3 text-base font-sans text-slate-400 leading-relaxed">
-              {project.approach}
-            </p>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.2)}>
-            <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400">
-              TECHNICAL BREAKDOWN
-            </span>
-            <div className="mt-4 space-y-8">
-              {project.sections.map((section, i) => (
-                <div key={i}>
-                  <h3
-                    className="font-display text-lg font-semibold text-slate-900 dark:text-white"
-                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                  >
-                    {section.title}
-                  </h3>
-                  <p className="mt-2 text-base font-sans text-slate-400 leading-relaxed">
-                    {section.content}
-                  </p>
-                  {i < project.sections.length - 1 && (
-                    <div className="mt-6 border-b border-white/5" />
-                  )}
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.3)}>
-            <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400">
-              CHALLENGES
-            </span>
-            <div className="mt-4 space-y-3">
-              {project.challenges.map((challenge, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <span className="text-orange-400 font-sans text-sm flex-shrink-0 mt-0.5">
-                    &rarr;
-                  </span>
-                  <p className="text-sm font-sans text-slate-400 leading-relaxed">{challenge}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.35)}>
-            <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400">
-              RESULTS
-            </span>
-            <div className="mt-4 space-y-3">
-              {project.results.map((result, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <CheckCircle className="h-4 w-4 text-emerald-400 flex-shrink-0" />
-                  <p className="text-sm font-sans text-slate-600 dark:text-slate-300 leading-relaxed">{result}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.4)}>
-            <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400">
-              WHAT I LEARNED
-            </span>
-            <div
-              className="mt-4 rounded-2xl p-6"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              <Quote className="h-5 w-5 text-cyan-400 mb-3" />
-              <p className="text-base font-sans text-slate-600 dark:text-slate-300 leading-relaxed italic">
-                {project.learnings}
-              </p>
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="lg:col-span-1 mt-12 lg:mt-0">
-          <div className="lg:sticky lg:top-24 space-y-4">
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="rounded-2xl p-5"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              <h3
-                className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-4"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                Tech Stack
-              </h3>
-              <div className="space-y-0">
-                {project.techDetails.map((td, i) => (
-                  <div key={td.name}>
-                    <div className="py-3">
-                      <div className="text-sm font-medium font-sans text-slate-700 dark:text-slate-200">{td.name}</div>
-                      <div className="mt-0.5 text-xs font-sans text-slate-500 leading-relaxed">
-                        {td.reason}
-                      </div>
-                    </div>
-                    {i < project.techDetails.length - 1 && (
-                      <div className="border-b border-white/5" />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="rounded-2xl p-5"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              <h3
-                className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-4"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                Quick Facts
-              </h3>
-              <div className="space-y-0">
-                <div className="flex justify-between py-2 border-b border-white/5">
-                  <span className="text-sm font-sans text-slate-500">Status</span>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-sans text-slate-700 dark:text-slate-200">
-                    <span className={`h-1.5 w-1.5 rounded-full ${statusConf.dot}`} />
-                    {statusConf.label}
-                  </span>
-                </div>
-                <div className="flex justify-between py-2 border-b border-white/5">
-                  <span className="text-sm font-sans text-slate-500">Year</span>
-                  <span className="text-sm font-sans text-slate-700 dark:text-slate-200">{project.year}</span>
-                </div>
-                <div className="flex justify-between py-2">
-                  <span className="text-sm font-sans text-slate-500">Category</span>
-                  <span className={`text-sm font-sans ${catStyle.text}`}>
-                    {project.category === "fullstack"
-                      ? "Full-Stack"
-                      : project.category === "saas"
-                        ? "SaaS"
-                        : project.category.charAt(0).toUpperCase() + project.category.slice(1)}
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-
-            {(project.githubUrl || project.liveUrl) && (
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.35 }}
-                className="rounded-2xl p-5"
-                style={{
-                  background: "var(--glass-bg)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid var(--glass-border)",
-                }}
-              >
-                <h3
-                className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-4"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                Links
-                </h3>
-                <div className="space-y-2">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-xl p-3 text-sm font-sans text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-all duration-150"
-                      style={{
-                        background: "var(--glass-bg)",
-                        border: "1px solid var(--glass-border)",
-                      }}
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.borderColor = "rgba(6,182,212,0.3)")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)")
-                      }
-                    >
-                      <GitBranch className="h-4 w-4" />
-                      View Source Code
-                    </a>
-                  )}
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-xl p-3 text-sm font-sans font-medium"
-                      style={{
-                        background: "#06b6d4",
-                        color: "#0a0f1e",
-                      }}
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      View Live Demo
-                    </a>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-6 mt-16">
-        <motion.div {...fadeUp(0.1)}>
-          <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400">
-            BUILT WITH
-          </span>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {project.tech.map((t) => (
-              <span
-                key={t}
-                className="rounded-xl px-4 py-2.5 text-sm font-sans font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-150"
-                style={{
-                  background: "var(--glass-bg)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid var(--glass-border)",
-                }}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+        {/* Visual Mockup / Screenshot Showcase */}
+        <motion.div {...fadeUp(0.2)} className="my-10">
+          <ProjectHeroMockup project={project} />
         </motion.div>
-      </div>
 
-      {related.length > 0 && (
-        <div className="max-w-4xl mx-auto px-6 mt-16 mb-24">
-          <motion.div {...fadeUp(0.1)}>
-            <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400">
-              MORE PROJECTS
-            </span>
-            <h2
-              className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white mb-8"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+        {/* 2-Column Content Grid */}
+        <div className="grid lg:grid-cols-12 gap-12 mt-12">
+          {/* Main Case Study Column (Span 8) */}
+          <div className="lg:col-span-8 space-y-12">
+            {/* The Problem */}
+            <motion.div
+              initial={{ opacity: 0, y: 40, x: -20 }}
+              whileInView={{ opacity: 1, y: 0, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              Keep Exploring
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {related.map((r, i) => {
-                const rCat = CATEGORY_STYLES[r.category];
-                return (
+              <SpotlightCard
+                spotlightColor={catStyle.spotlight}
+                className="rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-8 backdrop-blur-xl"
+              >
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-cyan-400 uppercase mb-3">
+                  <Sparkles className="h-4 w-4" /> The Challenge & Context
+                </div>
+                <p className="font-sans text-base text-slate-300 leading-relaxed">
+                  {project.problem}
+                </p>
+              </SpotlightCard>
+            </motion.div>
+
+            {/* The Approach */}
+            <motion.div
+              initial={{ opacity: 0, y: 40, x: 20 }}
+              whileInView={{ opacity: 1, y: 0, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <SpotlightCard
+                spotlightColor={catStyle.spotlight}
+                className="rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-8 backdrop-blur-xl"
+              >
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-violet-400 uppercase mb-3">
+                  <Layers className="h-4 w-4" /> Architecture & Engineering Approach
+                </div>
+                <p className="font-sans text-base text-slate-300 leading-relaxed">
+                  {project.approach}
+                </p>
+              </SpotlightCard>
+            </motion.div>
+
+            {/* Technical Breakdown Modules */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <span className="font-mono text-xs font-semibold tracking-widest text-cyan-400 uppercase">
+                  DEEP DIVE: SYSTEM BREAKDOWN
+                </span>
+                <span className="h-px flex-1 bg-gradient-to-r from-cyan-500/40 to-transparent" />
+              </div>
+
+              <div className="space-y-5">
+                {project.sections.map((sec, i) => (
                   <motion.div
-                    key={r.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.4, delay: i * 0.08 }}
-                    className="relative rounded-2xl overflow-hidden cursor-pointer min-h-[180px] border transition-all duration-200 hover:scale-[1.02] group"
-                    style={{
-                      background: "var(--glass-bg)",
-                      backdropFilter: "blur(12px)",
-                      borderColor: "var(--glass-border)",
-                    }}
-                    onClick={() => router.push(`/projects/${r.id}`)}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.borderColor = "var(--glass-border-hover)")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.borderColor = "var(--glass-border)")
-                    }
+                    key={sec.title}
+                    initial={{ opacity: 0, y: 25, x: i % 2 === 0 ? -20 : 20 }}
+                    whileInView={{ opacity: 1, y: 0, x: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
                   >
-                    {r.image ? (
-                      <>
-                        <Image
-                          src={r.image}
-                          alt={r.title}
-                          fill
-                          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                          sizes="(max-width: 768px) 100vw, 448px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/60 to-transparent" />
-                      </>
-                    ) : (
-                      <div className={`absolute inset-0 bg-gradient-to-br ${r.gradient}`} />
-                    )}
-                    <div className="relative z-10 p-5 flex flex-col justify-between h-full">
-                      <span
-                        className={`inline-flex self-start items-center rounded-full px-3 py-1 text-xs font-sans border ${rCat.bg} ${rCat.text} ${rCat.border}`}
-                      >
-                        {r.category === "fullstack"
-                          ? "Full-Stack"
-                          : r.category === "saas"
-                            ? "SaaS"
-                            : r.category.charAt(0).toUpperCase() + r.category.slice(1)}
-                      </span>
-                      <div>
+                    <SpotlightCard
+                      spotlightColor="rgba(6, 182, 212, 0.15)"
+                      className="rounded-2xl border border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-6 backdrop-blur-xl"
+                    >
+                      <div className="flex items-center gap-3 mb-3">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-mono text-xs font-bold">
+                          0{i + 1}
+                        </span>
                         <h3
                           className="font-display text-lg font-bold text-slate-900 dark:text-white"
                           style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                         >
-                          {r.title}
+                          {sec.title}
                         </h3>
-                        <p className="mt-1 text-sm font-sans text-slate-400 line-clamp-2">
-                          {r.description}
-                        </p>
+                      </div>
+                      <p className="font-sans text-sm text-slate-300 leading-relaxed pl-10">
+                        {sec.content}
+                      </p>
+                    </SpotlightCard>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Results & Key Metrics */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <SpotlightCard
+                spotlightColor="rgba(52, 211, 153, 0.2)"
+                className="rounded-3xl border border-emerald-500/30 bg-emerald-950/10 p-8 backdrop-blur-xl"
+              >
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-emerald-400 uppercase mb-5">
+                  <Award className="h-4 w-4" /> Production Outcomes & Deliverables
+                </div>
+
+                <div className="space-y-3">
+                  {project.results.map((res, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span className="font-sans text-sm text-slate-200 leading-relaxed font-medium">
+                        {res}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </SpotlightCard>
+            </motion.div>
+
+            {/* Challenges & Edge Cases */}
+            <motion.div
+              initial={{ opacity: 0, y: 40, x: -20 }}
+              whileInView={{ opacity: 1, y: 0, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <SpotlightCard
+                spotlightColor="rgba(249, 115, 22, 0.18)"
+                className="rounded-3xl border border-orange-500/25 bg-orange-950/10 p-8 backdrop-blur-xl"
+              >
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-orange-400 uppercase mb-4">
+                  <Activity className="h-4 w-4" /> Complex Challenges Overcome
+                </div>
+                <div className="space-y-3">
+                  {project.challenges.map((c, i) => (
+                    <div key={i} className="flex items-start gap-3 text-sm font-sans text-slate-300">
+                      <span className="text-orange-400 font-mono font-bold mt-0.5">→</span>
+                      <span className="leading-relaxed">{c}</span>
+                    </div>
+                  ))}
+                </div>
+              </SpotlightCard>
+            </motion.div>
+
+            {/* Key Learnings Quote */}
+            <motion.div
+              initial={{ opacity: 0, y: 40, x: 20 }}
+              whileInView={{ opacity: 1, y: 0, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <SpotlightCard
+                spotlightColor={catStyle.spotlight}
+                className="rounded-3xl border border-cyan-500/30 bg-cyan-950/15 p-8 backdrop-blur-xl"
+              >
+                <Quote className="h-6 w-6 text-cyan-400 mb-3" />
+                <p className="font-sans text-base italic text-slate-200 leading-relaxed">
+                  &ldquo;{project.learnings}&rdquo;
+                </p>
+                <div className="mt-4 font-mono text-xs text-cyan-400">
+                  — Architectural Takeaway & Engineering Reflection
+                </div>
+              </SpotlightCard>
+            </motion.div>
+          </div>
+
+          {/* Sticky Sidebar Column (Span 4) */}
+          <div className="lg:col-span-4 space-y-6">
+            <div className="lg:sticky lg:top-24 space-y-6">
+              {/* Tech Stack Breakdown Widget */}
+              <SpotlightCard
+                spotlightColor={catStyle.spotlight}
+                className="rounded-2xl border border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg"
+              >
+                <div className="flex items-center gap-2 border-b border-white/10 pb-3 mb-4">
+                  <Terminal className="h-4 w-4 text-cyan-400" />
+                  <h3
+                    className="font-display text-sm font-bold text-white uppercase tracking-wider"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    Tech Rationale
+                  </h3>
+                </div>
+
+                <div className="space-y-4">
+                  {project.techDetails.map((td, i) => (
+                    <div key={td.name} className={i > 0 ? "pt-3 border-t border-white/5" : ""}>
+                      <div className="font-mono text-xs font-semibold text-cyan-300">
+                        {td.name}
+                      </div>
+                      <div className="font-sans text-xs text-slate-400 leading-relaxed mt-1">
+                        {td.reason}
                       </div>
                     </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-        </div>
-      )}
+                  ))}
+                </div>
+              </SpotlightCard>
 
-      <div
-        className="border-t py-16"
-        style={{ borderColor: "var(--glass-border)" }}
-      >
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2
-            className="font-display text-2xl font-bold text-slate-900 dark:text-white"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
-            Interested in working together?
-          </h2>
-          <p className="mt-2 text-base font-sans text-slate-400">
-            I&apos;m open to remote roles, freelance contracts, and interesting collaborations.
-          </p>
-          <div className="mt-8 flex flex-row items-center justify-center gap-4">
-            <Link
-              href="/#contact"
-              className="inline-flex items-center rounded-full px-6 py-3 text-sm font-sans font-semibold"
-              style={{
-                background: "#06b6d4",
-                color: "#0a0f1e",
-              }}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo("contact");
-              }}
-            >
-              Get In Touch
-            </Link>
-            <button
-              onClick={() => router.back()}
-              className="inline-flex items-center rounded-full px-6 py-3 text-sm font-sans text-slate-600 dark:text-slate-300 transition-colors duration-150 cursor-pointer"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              Back to Projects
-            </button>
+              {/* Quick Facts */}
+              <SpotlightCard
+                spotlightColor="rgba(139, 92, 246, 0.2)"
+                className="rounded-2xl border border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg"
+              >
+                <h3
+                  className="font-display text-sm font-bold text-white uppercase tracking-wider border-b border-white/10 pb-3 mb-4"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  Quick Specs
+                </h3>
+
+                <div className="space-y-3 text-xs font-mono">
+                  <div className="flex justify-between py-1 border-b border-white/5">
+                    <span className="text-slate-500">Status</span>
+                    <span className="text-emerald-400">{statusConf.label}</span>
+                  </div>
+                  <div className="flex justify-between py-1 border-b border-white/5">
+                    <span className="text-slate-500">Timeline</span>
+                    <span className="text-slate-300">{project.year}</span>
+                  </div>
+                  <div className="flex justify-between py-1 border-b border-white/5">
+                    <span className="text-slate-500">Domain</span>
+                    <span className="text-cyan-400 uppercase">{project.category}</span>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-slate-500">Role</span>
+                    <span className="text-slate-300 truncate max-w-[170px]">{project.role.split("—")[0]}</span>
+                  </div>
+                </div>
+              </SpotlightCard>
+
+              {/* Get in touch card */}
+              <SpotlightCard
+                spotlightColor="rgba(6, 182, 212, 0.25)"
+                className="rounded-2xl border border-cyan-500/30 bg-cyan-950/20 p-6 backdrop-blur-xl shadow-lg text-center"
+              >
+                <h4
+                  className="font-display text-base font-bold text-white mb-1"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  Building something similar?
+                </h4>
+                <p className="font-sans text-xs text-slate-400 mb-4 leading-relaxed">
+                  Let&apos;s discuss system architecture, API scaling, or blockchain protocols.
+                </p>
+                <Magnetic strength={0.3} className="w-full">
+                  <button
+                    onClick={() => scrollTo("contact")}
+                    className="w-full rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 py-2.5 text-xs font-mono font-semibold text-[#0a0f1e] shadow-md shadow-cyan-400/25 hover:brightness-110 cursor-pointer"
+                  >
+                    Start a Conversation
+                  </button>
+                </Magnetic>
+              </SpotlightCard>
+            </div>
           </div>
         </div>
+
+        {/* Related Projects Section */}
+        {related.length > 0 && (
+          <div className="mt-20 pt-12 border-t border-white/10">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="font-mono text-xs font-semibold tracking-widest text-cyan-400 uppercase">
+                RELATED SYSTEMS & CODEBASES
+              </span>
+              <span className="h-px flex-1 bg-white/10" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {related.map((r) => (
+                <motion.div
+                  key={r.id}
+                  whileHover={{ y: -4 }}
+                  className="group cursor-pointer"
+                  onClick={() => router.push(`/projects/${r.id}`)}
+                >
+                  <SpotlightCard
+                    spotlightColor="rgba(6, 182, 212, 0.2)"
+                    className="h-full rounded-2xl border border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 backdrop-blur-xl transition-all duration-300 group-hover:border-cyan-500/40"
+                  >
+                    <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
+                      <span className="uppercase">{r.category}</span>
+                      <span>{r.year}</span>
+                    </div>
+                    <h3
+                      className="font-display text-lg font-bold text-white group-hover:text-cyan-400 transition-colors"
+                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                    >
+                      {r.title}
+                    </h3>
+                    <p className="mt-2 font-sans text-xs text-slate-400 leading-relaxed line-clamp-2">
+                      {r.description}
+                    </p>
+                    <div className="mt-4 flex items-center gap-1.5 text-xs font-mono text-cyan-400">
+                      <span>View Deep Dive</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </main>
   );
 }
+

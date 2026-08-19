@@ -150,7 +150,13 @@ export default function Contact() {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="lg:grid lg:grid-cols-2 lg:gap-16">
-          <motion.div {...fadeUp(0.1)}>
+          {/* Left Column: Heading & Contact Cards (Slides in from Left) */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="flex items-center gap-3">
               <span className="font-sans text-xs font-semibold tracking-widest text-[#06b6d4]">
                 GET IN TOUCH
@@ -232,10 +238,10 @@ export default function Contact() {
                 return (
                   <motion.div
                     key={card.label}
-                    initial={{ opacity: 0, x: -15 }}
+                    initial={{ opacity: 0, x: -30 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-80px" }}
-                    transition={{ duration: 0.4, delay: 0.3 + i * 0.08 }}
+                    transition={{ duration: 0.5, delay: 0.2 + i * 0.1, ease: "easeOut" }}
                   >
                     {card.href ? (
                       <a
@@ -258,11 +264,12 @@ export default function Contact() {
             </p>
           </motion.div>
 
+          {/* Right Column: Contact Form (Slides in from Right) */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
             className="mt-12 lg:mt-0"
           >
             <div
