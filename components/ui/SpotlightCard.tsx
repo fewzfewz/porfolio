@@ -40,7 +40,10 @@ export default function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-2xl transition-all duration-300 ${className}`}
+      className={`relative overflow-hidden rounded-2xl backdrop-blur-xl transition-all duration-300 ${className}`}
+      style={{
+        WebkitBackdropFilter: "blur(20px)",
+      }}
       {...props}
     >
       {/* Spotlight glow layer that follows mouse */}

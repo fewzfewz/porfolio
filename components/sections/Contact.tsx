@@ -139,7 +139,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative py-24 px-6 md:px-12 lg:px-24 overflow-hidden bg-background">
+    <section id="contact" className="relative py-24 px-6 md:px-12 lg:px-24 overflow-hidden bg-transparent">
       <div
         className="pointer-events-none absolute inset-0 z-0"
         style={{
@@ -195,7 +195,7 @@ export default function Contact() {
               {CONTACT_CARDS.map((card, i) => {
                 const content = (
                   <div
-                    className="flex items-center gap-4 rounded-xl p-4 transition-all duration-150 hover:scale-[1.01] border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/60 shadow-sm dark:shadow-none hover:border-cyan-500/40"
+                    className="flex items-center gap-4 rounded-xl p-4 transition-all duration-150 hover:scale-[1.01] border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 backdrop-blur-xl shadow-md dark:shadow-none hover:border-cyan-500/40"
                   >
                     <div
                       className="flex h-10 w-10 items-center justify-center rounded-xl shrink-0"
@@ -256,13 +256,13 @@ export default function Contact() {
             className="mt-12 lg:mt-0"
           >
             <div
-              className="rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-slate-950/70 backdrop-blur-xl shadow-xl dark:shadow-2xl"
+              className="rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-950/45 backdrop-blur-2xl shadow-xl dark:shadow-2xl"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {fields.map((field) => {
                   const error = errors[field.name];
                   const inputClass =
-                    "w-full rounded-xl px-4 py-3 font-sans text-sm transition-all duration-150 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-600 bg-slate-50/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-black/30";
+                    "w-full rounded-xl px-4 py-3 font-sans text-sm transition-all duration-150 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-600 bg-slate-50/70 dark:bg-white/[0.03] backdrop-blur-md border border-slate-200 dark:border-white/10 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-black/30";
                   const focusStyle =
                     "focus:border-cyan-500 focus:shadow-[0_0_0_3px_rgba(6,182,212,0.12)]";
 

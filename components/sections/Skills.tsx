@@ -137,7 +137,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-24 px-6 md:px-12 lg:px-24 overflow-hidden bg-background"
+      className="relative py-24 px-6 md:px-12 lg:px-24 overflow-hidden bg-transparent"
     >
       <div
         className="pointer-events-none absolute inset-0 z-0 hidden dark:block"
@@ -178,7 +178,7 @@ export default function Skills() {
           >
             <SpotlightCard
               spotlightColor={skillGroups[0].spotlight}
-              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/40 shadow-lg dark:shadow-xl"
+              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-6 md:p-8 backdrop-blur-2xl transition-all duration-300 hover:border-cyan-500/40 shadow-xl dark:shadow-2xl"
             >
               <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">
@@ -247,7 +247,7 @@ export default function Skills() {
           >
             <SpotlightCard
               spotlightColor={skillGroups[1].spotlight}
-              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/40 shadow-lg dark:shadow-xl"
+              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-6 md:p-8 backdrop-blur-2xl transition-all duration-300 hover:border-violet-500/40 shadow-xl dark:shadow-2xl"
             >
               <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">
@@ -313,7 +313,7 @@ export default function Skills() {
           >
             <SpotlightCard
               spotlightColor={skillGroups[2].spotlight}
-              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 shadow-lg dark:shadow-xl"
+              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-6 md:p-8 backdrop-blur-2xl transition-all duration-300 hover:border-emerald-500/40 shadow-xl dark:shadow-2xl"
             >
               <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">
@@ -382,7 +382,7 @@ export default function Skills() {
           >
             <SpotlightCard
               spotlightColor={skillGroups[3].spotlight}
-              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-orange-500/40 shadow-lg dark:shadow-xl"
+              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-6 md:p-8 backdrop-blur-2xl transition-all duration-300 hover:border-orange-500/40 shadow-xl dark:shadow-2xl"
             >
               <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">

@@ -571,11 +571,8 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background pt-24 pb-16 px-4 md:px-8"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-transparent pt-24 pb-16 px-4 md:px-8"
     >
-      {/* 3D Interactive Canvas Backdrop */}
-      <Canvas3DHero />
-
       {/* Grid Pattern overlay */}
       <div className="dot-grid pointer-events-none absolute inset-0 z-0 hidden dark:block opacity-35" />
 
@@ -705,7 +702,7 @@ export default function Hero() {
         >
           <SpotlightCard
             spotlightColor="rgba(6, 182, 212, 0.2)"
-            className="rounded-3xl border border-slate-300/80 dark:border-white/15 bg-slate-950/90 dark:bg-slate-950/85 backdrop-blur-2xl shadow-2xl overflow-hidden flex flex-col h-[460px]"
+            className="rounded-3xl border border-slate-300/80 dark:border-white/15 bg-slate-950/70 dark:bg-slate-950/50 backdrop-blur-2xl shadow-2xl overflow-hidden flex flex-col h-[460px]"
           >
             {/* Terminal Window Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-black/50 select-none">

@@ -9,6 +9,7 @@ import PageTransition from "@/components/ui/PageTransition";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import CustomCursor from "@/components/ui/CustomCursor";
 import CommandPalette from "@/components/ui/CommandPalette";
+import Canvas3DHero from "@/components/ui/Canvas3DHero";
 
 export default function ClientLayout({
   children,
@@ -37,11 +38,12 @@ export default function ClientLayout({
         enableSystem
         disableTransitionOnChange
       >
+        <Canvas3DHero />
         <CustomCursor />
         <CommandPalette />
         <ScrollProgress />
         <Navbar />
-        <div className="flex-1">
+        <div className="flex-1 relative z-10">
           <PageTransition>{children}</PageTransition>
         </div>
         <Footer />

@@ -157,7 +157,7 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
     >
       <SpotlightCard
         spotlightColor={`${item.color}25`}
-        className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-7 backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/40 shadow-lg dark:shadow-xl"
+        className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-6 md:p-7 backdrop-blur-2xl transition-all duration-300 hover:border-cyan-500/40 shadow-xl dark:shadow-2xl"
       >
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div>
@@ -247,7 +247,7 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 px-6 md:px-12 lg:px-24 bg-background relative overflow-hidden">
+    <section id="experience" className="py-24 px-6 md:px-12 lg:px-24 bg-transparent relative overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <div className="lg:grid lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-24 self-start">
@@ -278,7 +278,7 @@ export default function Experience() {
               {/* Status summary widget */}
               <SpotlightCard
                 spotlightColor="rgba(6, 182, 212, 0.2)"
-                className="mt-8 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg dark:shadow-xl border-l-4 border-l-cyan-500"
+                className="mt-8 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-6 backdrop-blur-2xl shadow-xl dark:shadow-2xl border-l-4 border-l-cyan-500"
               >
                 {[
                   { label: "Status", value: "Available for Remote", color: "#06b6d4" },

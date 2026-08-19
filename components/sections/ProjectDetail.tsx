@@ -388,7 +388,7 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/60 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
+                className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-8 backdrop-blur-2xl shadow-xl dark:shadow-2xl"
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-cyan-600 dark:text-cyan-400 uppercase mb-3">
                   <Sparkles className="h-4 w-4" /> The Challenge & Context
@@ -408,7 +408,7 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/60 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
+                className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-8 backdrop-blur-2xl shadow-xl dark:shadow-2xl"
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-violet-600 dark:text-violet-400 uppercase mb-3">
                   <Layers className="h-4 w-4" /> Architecture & Engineering Approach

@@ -3,18 +3,42 @@
 import React, { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 
-interface Point3D {
+interface Star {
   x: number;
   y: number;
   z: number;
-  baseX: number;
-  baseY: number;
-  baseZ: number;
+  pz: number;
+  size: number;
+  color: string;
+  glowColor: string;
+  twinkleSpeed: number;
+  twinklePhase: number;
+  isBright?: boolean;
+}
+
+interface GalaxyStar {
+  dist: number;
+  angle: number;
+  armIndex: number;
+  speed: number;
+  z: number;
+  size: number;
+  color: string;
+  glowColor: string;
+  twinklePhase: number;
+  twinkleSpeed: number;
+}
+
+interface ShootingStar {
+  x: number;
+  y: number;
   vx: number;
   vy: number;
-  vz: number;
-  radius: number;
+  length: number;
+  life: number;
+  maxLife: number;
   color: string;
+  size: number;
 }
 
 export default function Canvas3DHero() {
@@ -24,177 +48,335 @@ export default function Canvas3DHero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     let animationFrameId: number;
-    let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
-    let height = (canvas.height = canvas.parentElement?.clientHeight || window.innerHeight);
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
-      height = canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
     };
 
     window.addEventListener("resize", handleResize);
 
     const isDark = resolvedTheme === "dark";
-    const particleCount = Math.min(width < 768 ? 45 : 85, 95);
-    const particles: Point3D[] = [];
+    const isMobile = width < 768;
 
-    // Colors
-    const darkColors = ["#06b6d4", "#8b5cf6", "#38bdf8", "#a78bfa", "#22d3ee"];
-    const lightColors = ["#0891b2", "#7c3aed", "#0284c7", "#6d28d9", "#0e7490"];
-    const colors = isDark ? darkColors : lightColors;
+    // Realistic Astronomical Stellar Palette (Planck Spectral Distribution)
+    const starTypesDark = [
+      { core: "#ffffff", glow: "rgba(255, 255, 255, 0.45)" }, // Class A (Pure White / Sirius)
+      { core: "#e0f2fe", glow: "rgba(186, 230, 253, 0.40)" }, // Class B (Blue-White / Rigel)
+      { core: "#bae6fd", glow: "rgba(125, 211, 252, 0.40)" }, // Class O (Cyan Diamond)
+      { core: "#c7d2fe", glow: "rgba(165, 180, 252, 0.35)" }, // Class B (Vega Sapphire)
+      { core: "#fef08a", glow: "rgba(254, 240, 138, 0.35)" }, // Class F (Starlight Gold / Capella)
+      { core: "#fbcfe8", glow: "rgba(244, 114, 182, 0.30)" }, // Class M (Nebula Pink)
+    ];
 
-    // Create 3D spherical / torus distribution of points
-    const sphereRadius = Math.min(width, height) * 0.38;
-    for (let i = 0; i < particleCount; i++) {
-      // Golden spiral on sphere
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / particleCount);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5);
+    const starTypesLight = [
+      { core: "#0284c7", glow: "rgba(2, 132, 199, 0.35)" },
+      { core: "#0891b2", glow: "rgba(8, 145, 178, 0.35)" },
+      { core: "#4f46e5", glow: "rgba(79, 70, 229, 0.35)" },
+      { core: "#7c3aed", glow: "rgba(124, 58, 237, 0.30)" },
+      { core: "#d97706", glow: "rgba(217, 119, 6, 0.35)" },
+      { core: "#db2777", glow: "rgba(219, 39, 119, 0.30)" },
+    ];
 
-      const x = sphereRadius * Math.sin(phi) * Math.cos(theta);
-      const y = sphereRadius * Math.sin(phi) * Math.sin(theta);
-      const z = sphereRadius * Math.cos(phi);
+    const starTypes = isDark ? starTypesDark : starTypesLight;
 
-      particles.push({
-        x,
-        y,
-        z,
-        baseX: x,
-        baseY: y,
-        baseZ: z,
-        vx: (Math.random() - 0.5) * 0.2,
-        vy: (Math.random() - 0.5) * 0.2,
-        vz: (Math.random() - 0.5) * 0.2,
-        radius: Math.random() * 2 + 1.2,
-        color: colors[i % colors.length],
+    // --- 1. Realistic Deep Space 3D Starfield ---
+    const starCount = isMobile ? 260 : 520;
+    const stars: Star[] = [];
+    const maxZ = 1200;
+
+    for (let i = 0; i < starCount; i++) {
+      const type = starTypes[i % starTypes.length];
+      const isBright = Math.random() < 0.12; // 12% bright primary stars
+      const baseSize = isBright ? Math.random() * 1.6 + 1.8 : Math.random() * 1.2 + 0.6;
+
+      stars.push({
+        x: (Math.random() - 0.5) * width * 3.0,
+        y: (Math.random() - 0.5) * height * 3.0,
+        z: Math.random() * maxZ,
+        pz: 0,
+        size: baseSize,
+        color: type.core,
+        glowColor: type.glow,
+        twinkleSpeed: 0.015 + Math.random() * 0.035,
+        twinklePhase: Math.random() * Math.PI * 2,
+        isBright,
+      });
+      stars[i].pz = stars[i].z;
+    }
+
+    // --- 2. Realistic Spiral Galaxy Star Cluster (3 Arms + Dense Galactic Bulge) ---
+    const galaxyStarCount = isMobile ? 220 : 450;
+    const galaxyStars: GalaxyStar[] = [];
+    const arms = 3;
+    const maxGalaxyRadius = Math.min(width, height) * (isMobile ? 0.46 : 0.42);
+
+    for (let i = 0; i < galaxyStarCount; i++) {
+      const armIndex = i % arms;
+      // Clustered towards the core + logarithmic spiral distribution
+      const dist = Math.pow(Math.random(), 0.65) * maxGalaxyRadius;
+      const angle =
+        (armIndex * ((Math.PI * 2) / arms)) +
+        (dist * 0.012) +
+        ((Math.random() - 0.5) * 0.4);
+
+      const type = starTypes[i % starTypes.length];
+      const isBulge = dist < maxGalaxyRadius * 0.25;
+      const size = isBulge
+        ? Math.random() * 1.8 + 1.2
+        : Math.random() * 1.6 + 0.8;
+
+      galaxyStars.push({
+        dist,
+        angle,
+        armIndex,
+        speed: 0.0012 + (1 - dist / maxGalaxyRadius) * 0.0025,
+        z: (Math.random() - 0.5) * 45,
+        size,
+        color: isBulge && isDark ? "#ffffff" : type.core,
+        glowColor: type.glow,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.02 + Math.random() * 0.04,
       });
     }
 
-    // Interactive mouse tracking in 3D
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetRotX = 0;
-    let targetRotY = 0;
-    let currentRotX = 0;
-    let currentRotY = 0;
+    // --- 3. Shooting Stars / Meteors ---
+    const shootingStars: ShootingStar[] = [];
+    const spawnShootingStar = () => {
+      if (shootingStars.length >= 2) return;
+      const startFromLeft = Math.random() > 0.5;
+      const startX = startFromLeft
+        ? Math.random() * (width * 0.4)
+        : width * 0.6 + Math.random() * (width * 0.4);
+      const startY = Math.random() * (height * 0.35);
+      const angle = startFromLeft
+        ? Math.PI / 4 + (Math.random() - 0.5) * 0.25
+        : (Math.PI * 3) / 4 + (Math.random() - 0.5) * 0.25;
+      const speed = 14 + Math.random() * 8;
+
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        length: 110 + Math.random() * 90,
+        life: 0,
+        maxLife: 32 + Math.random() * 20,
+        color: isDark ? "#ffffff" : "#0284c7",
+        size: Math.random() * 1.5 + 2.0,
+      });
+    };
+
+    // --- 4. Interactive Mouse Camera Steering ---
+    let targetCamX = 0;
+    let targetCamY = 0;
+    let currentCamX = 0;
+    let currentCamY = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left - width / 2;
-      const y = e.clientY - rect.top - height / 2;
-      mouseX = x;
-      mouseY = y;
-      targetRotY = (x / width) * 0.9;
-      targetRotX = -(y / height) * 0.9;
+      targetCamX = (e.clientX - width / 2) * 0.12;
+      targetCamY = (e.clientY - height / 2) * 0.12;
     };
 
     window.addEventListener("mousemove", handleMouseMove);
 
-    // 3D Rotation matrices
-    let autoAngle = 0;
-    const fov = 400;
+    // --- 5. Scroll Expansion: Strictly Bound to Scroll Position ---
+    let lastScrollY = window.scrollY;
+    let scrollVelocity = 0;
+    let currentExpansion = 1.0;
+    let targetExpansion = 1.0;
+    let scrollProgress = 0;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const delta = Math.abs(currentScrollY - lastScrollY);
+      scrollVelocity = Math.min(scrollVelocity + delta * 0.05, 3.5);
+      lastScrollY = currentScrollY;
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress = docHeight > 0 ? currentScrollY / docHeight : 0;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    let clock = 0;
 
     const render = () => {
+      ctx.save();
+      ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
+      clock += 0.02;
 
-      // Smooth camera dampening
-      currentRotX += (targetRotX - currentRotX) * 0.05;
-      currentRotY += (targetRotY - currentRotY) * 0.05;
-      autoAngle += 0.0035;
-
-      const cosY = Math.cos(currentRotY + autoAngle);
-      const sinY = Math.sin(currentRotY + autoAngle);
-      const cosX = Math.cos(currentRotX);
-      const sinX = Math.sin(currentRotX);
-
-      // Projected points storage for connecting lines
-      const projected: Array<{ px: number; py: number; pz: number; radius: number; color: string }> = [];
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Slight drift
-        p.baseX += p.vx;
-        p.baseY += p.vy;
-        p.baseZ += p.vz;
-
-        // Bounce inside boundary
-        if (Math.abs(p.baseX) > sphereRadius * 1.1) p.vx *= -1;
-        if (Math.abs(p.baseY) > sphereRadius * 1.1) p.vy *= -1;
-        if (Math.abs(p.baseZ) > sphereRadius * 1.1) p.vz *= -1;
-
-        // Rotation around Y axis
-        const x1 = p.baseX * cosY - p.baseZ * sinY;
-        const z1 = p.baseZ * cosY + p.baseX * sinY;
-
-        // Rotation around X axis
-        const y2 = p.baseY * cosX - z1 * sinX;
-        const z2 = z1 * cosX + p.baseY * sinX;
-
-        // Perspective projection
-        const scale = fov / (fov + z2 + sphereRadius * 0.8);
-        const px = x1 * scale + width / 2;
-        const py = y2 * scale + height / 2;
-        const pz = z2;
-
-        projected.push({
-          px,
-          py,
-          pz,
-          radius: Math.max(0.5, p.radius * scale),
-          color: p.color,
-        });
+      // Spawn shooting stars occasionally
+      if (Math.random() < 0.018) {
+        spawnShootingStar();
       }
 
-      // Draw connecting lines based on 3D proximity
-      const maxDistance = width < 768 ? 85 : 120;
-      for (let i = 0; i < projected.length; i++) {
-        for (let j = i + 1; j < projected.length; j++) {
-          const p1 = projected[i];
-          const p2 = projected[j];
+      // Smooth velocity decay
+      scrollVelocity *= 0.90;
+      if (scrollVelocity < 0.001) scrollVelocity = 0;
 
-          const dx = p1.px - p2.px;
-          const dy = p1.py - p2.py;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+      // STRICT SCROLL POSITION LOCK: Expands on scroll down, stays fixed at that size, minimizes only on scroll up
+      targetExpansion = 1.0 + (scrollProgress * 1.4);
+      currentExpansion += (targetExpansion - currentExpansion) * 0.1;
 
-          if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * (isDark ? 0.22 : 0.12);
-            ctx.beginPath();
-            ctx.moveTo(p1.px, p1.py);
-            ctx.lineTo(p2.px, p2.py);
-            ctx.strokeStyle = isDark
-              ? `rgba(6, 182, 212, ${alpha})`
-              : `rgba(8, 145, 178, ${alpha})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
+      // Camera dampening
+      currentCamX += (targetCamX - currentCamX) * 0.05;
+      currentCamY += (targetCamY - currentCamY) * 0.05;
+
+      const centerX = width / 2 - currentCamX;
+      const centerY = height / 2 - currentCamY;
+
+      // --- 1. Deep Space Galactic Core Nebula Glow ---
+      const nebulaRadius = maxGalaxyRadius * currentExpansion * 1.1;
+      const nebulaGrad = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        0,
+        centerX,
+        centerY,
+        nebulaRadius
+      );
+      nebulaGrad.addColorStop(0, isDark ? "rgba(6, 182, 212, 0.16)" : "rgba(8, 145, 178, 0.10)");
+      nebulaGrad.addColorStop(0.35, isDark ? "rgba(139, 92, 246, 0.12)" : "rgba(124, 58, 237, 0.07)");
+      nebulaGrad.addColorStop(0.7, isDark ? "rgba(236, 72, 153, 0.05)" : "rgba(219, 39, 119, 0.03)");
+      nebulaGrad.addColorStop(1, "rgba(0,0,0,0)");
+
+      ctx.fillStyle = nebulaGrad;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, nebulaRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // --- 2. Render Deep Space 3D Stars (Realistic Astronomical Optics) ---
+      const warpSpeed = 0.55 + scrollVelocity * 1.0;
+
+      for (let i = 0; i < stars.length; i++) {
+        const star = stars[i];
+        star.pz = star.z;
+        star.z -= warpSpeed;
+
+        if (star.z <= 1) {
+          star.z = maxZ;
+          star.pz = maxZ;
+          star.x = (Math.random() - 0.5) * width * 3.0;
+          star.y = (Math.random() - 0.5) * height * 3.0;
         }
-      }
 
-      // Draw glowing particle nodes
-      for (let i = 0; i < projected.length; i++) {
-        const p = projected[i];
-        const opacity = Math.max(0.2, (p.pz + sphereRadius) / (sphereRadius * 2));
+        const fov = 360;
+        const scale = fov / star.z;
+        const sx = star.x * scale + centerX;
+        const sy = star.y * scale + centerY;
 
-        // Outer subtle glow
+        if (sx < 0 || sx > width || sy < 0 || sy > height) continue;
+
+        // Stellar scintillation (natural atmospheric twinkling)
+        const twinkle = Math.sin(clock * star.twinkleSpeed * 30 + star.twinklePhase) * 0.35 + 0.65;
+        const depthAlpha = Math.min(1.0, Math.max(0.3, (1 - star.z / maxZ) * 1.35));
+        const alpha = depthAlpha * twinkle;
+
+        const starRadius = Math.max(0.65, star.size * scale * (isDark ? 1.0 : 0.9));
+
+        // Soft Outer Stellar Aura for bright stars
+        if (star.isBright) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, starRadius * 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = star.glowColor;
+          ctx.globalAlpha = alpha * 0.7;
+          ctx.fill();
+        }
+
+        // Intensely Bright Solid Stellar Core
         ctx.beginPath();
-        ctx.arc(p.px, p.py, p.radius * 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = p.color + (isDark ? "25" : "15");
-        ctx.fill();
-
-        // Inner node
-        ctx.beginPath();
-        ctx.arc(p.px, p.py, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = opacity;
+        ctx.arc(sx, sy, starRadius, 0, Math.PI * 2);
+        ctx.fillStyle = isDark && star.isBright ? "#ffffff" : star.color;
+        ctx.globalAlpha = alpha;
         ctx.fill();
         ctx.globalAlpha = 1.0;
       }
 
+      // --- 3. Render Spiral Galaxy Stars (Clear, Natural Cosmic Star Lanes) ---
+      for (let i = 0; i < galaxyStars.length; i++) {
+        const gs = galaxyStars[i];
+        gs.angle += gs.speed + scrollVelocity * 0.0015;
+
+        const r = gs.dist * currentExpansion;
+        const gx = centerX + Math.cos(gs.angle) * r;
+        const gy = centerY + Math.sin(gs.angle) * r * 0.55; // Natural inclined perspective
+
+        if (gx < 0 || gx > width || gy < 0 || gy > height) continue;
+
+        const twinkle = Math.sin(clock * gs.twinkleSpeed * 30 + gs.twinklePhase) * 0.3 + 0.7;
+        const alpha = (isDark ? 0.95 : 0.8) * twinkle;
+
+        // Star Halo
+        ctx.beginPath();
+        ctx.arc(gx, gy, gs.size * 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = gs.glowColor;
+        ctx.globalAlpha = alpha * 0.6;
+        ctx.fill();
+
+        // Star Hot White/Colored Center
+        ctx.beginPath();
+        ctx.arc(gx, gy, gs.size, 0, Math.PI * 2);
+        ctx.fillStyle = isDark && gs.dist < maxGalaxyRadius * 0.3 ? "#ffffff" : gs.color;
+        ctx.globalAlpha = alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+      }
+
+      // --- 4. Render Shooting Stars / Meteors ---
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const ss = shootingStars[i];
+        ss.life += 1;
+        ss.x += ss.vx;
+        ss.y += ss.vy;
+
+        const progress = ss.life / ss.maxLife;
+        if (progress >= 1) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const alpha = Math.sin(progress * Math.PI) * (isDark ? 0.95 : 0.85);
+        const tailMag = Math.hypot(ss.vx, ss.vy);
+        const tailX = ss.x - (ss.vx / tailMag) * ss.length;
+        const tailY = ss.y - (ss.vy / tailMag) * ss.length;
+
+        const meteorGrad = ctx.createLinearGradient(tailX, tailY, ss.x, ss.y);
+        meteorGrad.addColorStop(0, "rgba(255,255,255,0)");
+        meteorGrad.addColorStop(0.7, isDark ? "rgba(6, 182, 212, 0.45)" : "rgba(8, 145, 178, 0.35)");
+        meteorGrad.addColorStop(1, "#ffffff");
+
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(ss.x, ss.y);
+        ctx.strokeStyle = meteorGrad;
+        ctx.lineWidth = ss.size;
+        ctx.globalAlpha = alpha;
+        ctx.stroke();
+
+        // Meteor Head Flare
+        ctx.beginPath();
+        ctx.arc(ss.x, ss.y, ss.size * 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+      }
+
+      ctx.restore();
       animationFrameId = requestAnimationFrame(render);
     };
 
@@ -203,6 +385,7 @@ export default function Canvas3DHero() {
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("scroll", handleScroll);
       cancelAnimationFrame(animationFrameId);
     };
   }, [resolvedTheme]);
@@ -210,7 +393,8 @@ export default function Canvas3DHero() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-60 dark:opacity-75 transition-opacity duration-700"
+      className="pointer-events-none fixed inset-0 z-0 h-screen w-screen opacity-95 dark:opacity-95"
+      style={{ willChange: "transform" }}
     />
   );
 }

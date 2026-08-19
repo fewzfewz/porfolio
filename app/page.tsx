@@ -7,7 +7,7 @@ import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <main className="overflow-x-hidden bg-navy dark:bg-navy">
+    <main className="overflow-x-hidden bg-transparent text-foreground relative">
       <Hero />
       <About />
       <Projects />

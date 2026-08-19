@@ -218,7 +218,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     >
       <SpotlightCard
         spotlightColor={catStyle.spotlight}
-        className="h-full rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/60 dark:bg-slate-950/70 backdrop-blur-xl shadow-xl transition-all duration-300 group-hover:border-cyan-500/40"
+        className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 backdrop-blur-2xl shadow-xl dark:shadow-2xl transition-all duration-300 group-hover:border-cyan-500/40"
       >
         {/* Background / Mockup Visual Preview */}
         <ProjectVisualPreview project={project} />
@@ -328,7 +328,7 @@ export default function Projects() {
     .sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1));
 
   return (
-    <section id="projects" className="py-24 px-6 md:px-12 lg:px-24 bg-background relative overflow-hidden">
+    <section id="projects" className="py-24 px-6 md:px-12 lg:px-24 bg-transparent relative overflow-hidden">
       {/* Background ambient lighting */}
       <div
         className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 z-0 h-[700px] w-[800px] rounded-full blur-[160px] opacity-15 dark:opacity-20"
