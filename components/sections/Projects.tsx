@@ -365,7 +365,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="mt-10 flex flex-wrap gap-2 p-1.5 rounded-2xl md:rounded-full w-fit backdrop-blur-md border border-white/10 bg-black/30"
+          className="mt-10 flex flex-wrap gap-2 p-1.5 rounded-2xl md:rounded-full w-fit backdrop-blur-md border border-slate-200 dark:border-white/10 bg-slate-100/90 dark:bg-black/30 shadow-sm"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.value;
@@ -378,7 +378,7 @@ export default function Projects() {
                 className={`relative rounded-full px-4 py-2 text-xs md:text-sm font-sans cursor-pointer transition-colors duration-200 z-10 flex items-center gap-1.5 ${
                   isActive
                     ? "text-[#0a0f1e] font-bold"
-                    : "text-slate-400 hover:text-slate-200"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 {isActive && (
@@ -389,7 +389,7 @@ export default function Projects() {
                   />
                 )}
                 <span>{tab.label}</span>
-                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${isActive ? "bg-black/20 text-[#0a0f1e]" : "bg-white/5 text-slate-500"}`}>
+                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${isActive ? "bg-black/20 text-[#0a0f1e]" : "bg-slate-200 dark:bg-white/5 text-slate-600 dark:text-slate-400"}`}>
                   {count}
                 </span>
               </button>
@@ -422,9 +422,9 @@ export default function Projects() {
               href="https://github.com/fewzfewz"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 border border-white/15 bg-white/5 hover:border-cyan-400/50 hover:bg-cyan-500/10 font-mono text-xs text-slate-300 hover:text-cyan-400 transition-all duration-200 backdrop-blur-md"
+              className="group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 border border-slate-200 dark:border-white/15 bg-white/80 dark:bg-white/5 hover:border-cyan-500/50 hover:bg-cyan-50 dark:hover:bg-cyan-500/10 font-mono text-xs text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all duration-200 backdrop-blur-md shadow-sm"
             >
-              <Code2 className="h-4 w-4 text-cyan-400 transition-transform group-hover:scale-110" />
+              <Code2 className="h-4 w-4 text-cyan-500 dark:text-cyan-400 transition-transform group-hover:scale-110" />
               <span>Explore all open-source repositories on GitHub</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>

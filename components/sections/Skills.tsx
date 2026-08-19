@@ -178,9 +178,9 @@ export default function Skills() {
           >
             <SpotlightCard
               spotlightColor={skillGroups[0].spotlight}
-              className="h-full rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/40 shadow-xl"
+              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/40 shadow-lg dark:shadow-xl"
             >
-              <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/25 shadow-inner">
                     {skillGroups[0].icon}
@@ -192,10 +192,10 @@ export default function Skills() {
                     >
                       {skillGroups[0].domain}
                     </h3>
-                    <span className="text-xs font-mono text-cyan-400">{skillGroups[0].subtitle}</span>
+                    <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400">{skillGroups[0].subtitle}</span>
                   </div>
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/25">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/25">
                   <ShieldCheck className="h-3.5 w-3.5" /> {skillGroups[0].badge}
                 </span>
               </div>
@@ -206,10 +206,10 @@ export default function Skills() {
                   return (
                     <div
                       key={skill.name}
-                      className="flex flex-col justify-between rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-cyan-500/30 hover:bg-white/[0.04]"
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200/60 dark:border-white/5 bg-slate-50/80 dark:bg-white/[0.02] p-4 transition-all hover:border-cyan-500/30 hover:bg-slate-100/80 dark:hover:bg-white/[0.04]"
                     >
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="font-sans text-sm font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="font-sans text-sm font-semibold text-slate-900 dark:text-slate-200">
                           {skill.name}
                         </span>
                         <span
@@ -220,11 +220,11 @@ export default function Skills() {
                         </span>
                       </div>
                       {skill.note && (
-                        <p className="text-xs text-slate-400 leading-snug">
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-snug">
                           {skill.note}
                         </p>
                       )}
-                      <div className="mt-3 w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                      <div className="mt-3 w-full bg-slate-200/80 dark:bg-white/5 h-1 rounded-full overflow-hidden">
                         <div
                           className={`h-full bg-gradient-to-r ${cfg.bar} rounded-full`}
                           style={{ width: `${skill.percentage}%` }}
@@ -247,9 +247,9 @@ export default function Skills() {
           >
             <SpotlightCard
               spotlightColor={skillGroups[1].spotlight}
-              className="h-full rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/40 shadow-xl"
+              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/40 shadow-lg dark:shadow-xl"
             >
-              <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/10 border border-violet-500/25 shadow-inner">
                     {skillGroups[1].icon}
@@ -261,7 +261,7 @@ export default function Skills() {
                     >
                       {skillGroups[1].domain}
                     </h3>
-                    <span className="text-xs font-mono text-violet-400">{skillGroups[1].subtitle}</span>
+                    <span className="text-xs font-mono text-violet-600 dark:text-violet-400">{skillGroups[1].subtitle}</span>
                   </div>
                 </div>
               </div>
@@ -272,10 +272,10 @@ export default function Skills() {
                   return (
                     <div
                       key={skill.name}
-                      className="flex flex-col justify-between rounded-2xl border border-white/5 bg-white/[0.02] p-3.5 transition-all hover:border-violet-500/30 hover:bg-white/[0.04]"
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200/60 dark:border-white/5 bg-slate-50/80 dark:bg-white/[0.02] p-3.5 transition-all hover:border-violet-500/30 hover:bg-slate-100/80 dark:hover:bg-white/[0.04]"
                     >
                       <div className="flex items-center justify-between">
-                        <div className="font-sans text-sm font-semibold text-slate-800 dark:text-slate-200">
+                        <div className="font-sans text-sm font-semibold text-slate-900 dark:text-slate-200">
                           {skill.name}
                         </div>
                         <span
@@ -286,11 +286,11 @@ export default function Skills() {
                         </span>
                       </div>
                       {skill.note && (
-                        <div className="text-[11px] text-slate-400 mt-1">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
                           {skill.note}
                         </div>
                       )}
-                      <div className="mt-2.5 w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                      <div className="mt-2.5 w-full bg-slate-200/80 dark:bg-white/5 h-1 rounded-full overflow-hidden">
                         <div
                           className={`h-full bg-gradient-to-r ${cfg.bar} rounded-full`}
                           style={{ width: `${skill.percentage}%` }}
@@ -313,9 +313,9 @@ export default function Skills() {
           >
             <SpotlightCard
               spotlightColor={skillGroups[2].spotlight}
-              className="h-full rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 shadow-xl"
+              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 shadow-lg dark:shadow-xl"
             >
-              <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/25 shadow-inner">
                     {skillGroups[2].icon}
@@ -327,10 +327,10 @@ export default function Skills() {
                     >
                       {skillGroups[2].domain}
                     </h3>
-                    <span className="text-xs font-mono text-emerald-400">{skillGroups[2].subtitle}</span>
+                    <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">{skillGroups[2].subtitle}</span>
                   </div>
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/25">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/25">
                   <Zap className="h-3.5 w-3.5" /> Next.js 16 + React 19
                 </span>
               </div>
@@ -341,10 +341,10 @@ export default function Skills() {
                   return (
                     <div
                       key={skill.name}
-                      className="flex flex-col justify-between rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-emerald-500/30 hover:bg-white/[0.04]"
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200/60 dark:border-white/5 bg-slate-50/80 dark:bg-white/[0.02] p-4 transition-all hover:border-emerald-500/30 hover:bg-slate-100/80 dark:hover:bg-white/[0.04]"
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-sans text-sm font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="font-sans text-sm font-semibold text-slate-900 dark:text-slate-200">
                           {skill.name}
                         </span>
                         <span
@@ -355,11 +355,11 @@ export default function Skills() {
                         </span>
                       </div>
                       {skill.note && (
-                        <p className="text-xs text-slate-400 leading-snug">
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-snug">
                           {skill.note}
                         </p>
                       )}
-                      <div className="mt-3 w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                      <div className="mt-3 w-full bg-slate-200/80 dark:bg-white/5 h-1 rounded-full overflow-hidden">
                         <div
                           className={`h-full bg-gradient-to-r ${cfg.bar} rounded-full`}
                           style={{ width: `${skill.percentage}%` }}
@@ -382,9 +382,9 @@ export default function Skills() {
           >
             <SpotlightCard
               spotlightColor={skillGroups[3].spotlight}
-              className="h-full rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-orange-500/40 shadow-xl"
+              className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 md:p-8 backdrop-blur-xl transition-all duration-300 hover:border-orange-500/40 shadow-lg dark:shadow-xl"
             >
-              <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/10 border border-orange-500/25 shadow-inner">
                     {skillGroups[3].icon}
@@ -396,10 +396,10 @@ export default function Skills() {
                     >
                       {skillGroups[3].domain}
                     </h3>
-                    <span className="text-xs font-mono text-orange-400">{skillGroups[3].subtitle}</span>
+                    <span className="text-xs font-mono text-orange-600 dark:text-orange-400">{skillGroups[3].subtitle}</span>
                   </div>
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/25">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-orange-600 dark:text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/25">
                   <Cloud className="h-3.5 w-3.5" /> Deployments
                 </span>
               </div>
@@ -410,10 +410,10 @@ export default function Skills() {
                   return (
                     <div
                       key={skill.name}
-                      className="flex flex-col justify-between rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-orange-500/30 hover:bg-white/[0.04]"
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200/60 dark:border-white/5 bg-slate-50/80 dark:bg-white/[0.02] p-4 transition-all hover:border-orange-500/30 hover:bg-slate-100/80 dark:hover:bg-white/[0.04]"
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-sans text-sm font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="font-sans text-sm font-semibold text-slate-900 dark:text-slate-200">
                           {skill.name}
                         </span>
                         <span
@@ -424,11 +424,11 @@ export default function Skills() {
                         </span>
                       </div>
                       {skill.note && (
-                        <p className="text-xs text-slate-400 leading-snug">
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-snug">
                           {skill.note}
                         </p>
                       )}
-                      <div className="mt-3 w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                      <div className="mt-3 w-full bg-slate-200/80 dark:bg-white/5 h-1 rounded-full overflow-hidden">
                         <div
                           className={`h-full bg-gradient-to-r ${cfg.bar} rounded-full`}
                           style={{ width: `${skill.percentage}%` }}
@@ -448,7 +448,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-          className="mt-8 rounded-3xl p-6 md:p-8 border border-cyan-500/30 bg-gradient-to-r from-cyan-950/30 via-violet-950/25 to-slate-950/50 backdrop-blur-xl shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+          className="mt-8 rounded-3xl p-6 md:p-8 border border-cyan-500/30 bg-gradient-to-r from-cyan-50 via-violet-50/50 to-slate-50 dark:from-cyan-950/30 dark:via-violet-950/25 dark:to-slate-950/50 backdrop-blur-xl shadow-lg dark:shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
         >
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">

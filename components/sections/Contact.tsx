@@ -158,10 +158,10 @@ export default function Contact() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-3">
-              <span className="font-sans text-xs font-semibold tracking-widest text-[#06b6d4]">
+              <span className="font-sans text-xs font-semibold tracking-widest text-cyan-600 dark:text-[#06b6d4]">
                 GET IN TOUCH
               </span>
-              <span className="h-px w-12 bg-[#06b6d4]" />
+              <span className="h-px w-12 bg-cyan-500" />
             </div>
             <h2
               className="mt-4 font-display text-4xl font-bold text-slate-900 dark:text-white md:text-5xl"
@@ -170,9 +170,9 @@ export default function Contact() {
               Let&apos;s build
               <br />
               something{" "}
-              <span className="text-[#06b6d4]">great</span>.
+              <span className="text-cyan-600 dark:text-[#06b6d4]">great</span>.
             </h2>
-            <p className="mt-4 font-sans text-base text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
+            <p className="mt-4 font-sans text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
               I&apos;m currently open to remote full-stack and blockchain roles,
               freelance contracts, and interesting collaborations. If you have
               something in mind — reach out.
@@ -183,15 +183,10 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-6 inline-flex items-center gap-3 rounded-full px-4 py-2"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid rgba(34,197,94,0.2)",
-              }}
+              className="mt-6 inline-flex items-center gap-3 rounded-full px-4 py-2 border border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/20 shadow-sm"
             >
-              <span className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-              <span className="font-sans text-sm text-slate-600 dark:text-slate-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="font-sans text-sm font-medium text-emerald-800 dark:text-emerald-300">
                 Available for new opportunities
               </span>
             </motion.div>
@@ -200,22 +195,10 @@ export default function Contact() {
               {CONTACT_CARDS.map((card, i) => {
                 const content = (
                   <div
-                    className="flex items-center gap-4 rounded-xl p-4 transition-all duration-150 hover:scale-[1.01]"
-                    style={{
-                      background: "var(--glass-bg)",
-                      backdropFilter: "blur(12px)",
-                      WebkitBackdropFilter: "blur(12px)",
-                      border: "1px solid var(--glass-border)",
-                    }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.borderColor = "var(--glass-border-hover)")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.borderColor = "var(--glass-border)")
-                    }
+                    className="flex items-center gap-4 rounded-xl p-4 transition-all duration-150 hover:scale-[1.01] border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/60 shadow-sm dark:shadow-none hover:border-cyan-500/40"
                   >
                     <div
-                      className="flex h-10 w-10 items-center justify-center rounded-xl"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl shrink-0"
                       style={{
                         background: card.iconBg,
                         border: `1px solid ${card.iconBorder}`,
@@ -228,7 +211,7 @@ export default function Contact() {
                       <div className="font-sans text-xs text-slate-500">
                         {card.label}
                       </div>
-                      <div className="font-sans text-sm text-slate-700 dark:text-slate-200">
+                      <div className="font-sans text-sm font-semibold text-slate-800 dark:text-slate-200">
                         {card.value}
                       </div>
                     </div>
@@ -273,26 +256,15 @@ export default function Contact() {
             className="mt-12 lg:mt-0"
           >
             <div
-              className="rounded-2xl p-8"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
-                border: "1px solid var(--glass-border)",
-              }}
+              className="rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-slate-950/70 backdrop-blur-xl shadow-xl dark:shadow-2xl"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {fields.map((field) => {
                   const error = errors[field.name];
                   const inputClass =
-                    "w-full rounded-xl px-4 py-3 font-sans text-sm transition-all duration-150 outline-none placeholder:text-slate-600";
-                  const baseStyle: React.CSSProperties = {
-                    background: "var(--glass-bg)",
-                    border: `1px solid ${error ? "rgba(239,68,68,0.5)" : "rgba(255,255,255,0.08)"}`,
-                    color: "var(--input-text, #1e293b)",
-                  };
+                    "w-full rounded-xl px-4 py-3 font-sans text-sm transition-all duration-150 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-600 bg-slate-50/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-black/30";
                   const focusStyle =
-                    "focus:border-cyan-500/50 focus:shadow-[0_0_0_3px_rgba(6,182,212,0.08)]";
+                    "focus:border-cyan-500 focus:shadow-[0_0_0_3px_rgba(6,182,212,0.12)]";
 
                   return (
                     <div
@@ -301,7 +273,7 @@ export default function Contact() {
                         field.colSpan === "full" ? "sm:col-span-2" : ""
                       }
                     >
-                      <label className="block font-sans text-sm text-slate-400 mb-1.5">
+                      <label className="block font-sans text-xs font-semibold text-slate-700 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
                         {field.label}
                       </label>
                       {field.type === "textarea" ? (
@@ -310,7 +282,6 @@ export default function Contact() {
                           {...register(field.name)}
                           placeholder={field.placeholder}
                           className={`${inputClass} resize-none ${focusStyle}`}
-                          style={baseStyle}
                         />
                       ) : (
                         <input
@@ -318,11 +289,10 @@ export default function Contact() {
                           {...register(field.name)}
                           placeholder={field.placeholder}
                           className={`${inputClass} ${focusStyle}`}
-                          style={baseStyle}
                         />
                       )}
                       {error && (
-                        <div className="mt-1 flex items-center gap-1 font-sans text-xs text-red-400">
+                        <div className="mt-1 flex items-center gap-1 font-sans text-xs text-red-500">
                           <AlertCircle className="h-3 w-3" />
                           {error.message}
                         </div>

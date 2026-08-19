@@ -650,17 +650,17 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="grid grid-cols-3 gap-3 w-full max-w-md pt-1"
           >
-            <div className="rounded-xl border border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-3 backdrop-blur-md transition-transform duration-200 hover:-translate-y-1">
-              <div className="font-display text-lg font-bold text-cyan-400" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>2+ Yrs</div>
-              <div className="text-[11px] font-sans text-slate-400">Engineering Exp</div>
+            <div className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-950/60 p-3 backdrop-blur-md transition-transform duration-200 hover:-translate-y-1 shadow-sm dark:shadow-md">
+              <div className="font-display text-lg font-bold text-cyan-600 dark:text-cyan-400" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>2+ Yrs</div>
+              <div className="text-[11px] font-sans text-slate-600 dark:text-slate-400">Engineering Exp</div>
             </div>
-            <div className="rounded-xl border border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-3 backdrop-blur-md transition-transform duration-200 hover:-translate-y-1">
-              <div className="font-display text-lg font-bold text-violet-400" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>10+</div>
-              <div className="text-[11px] font-sans text-slate-400">Shipped Apps</div>
+            <div className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-950/60 p-3 backdrop-blur-md transition-transform duration-200 hover:-translate-y-1 shadow-sm dark:shadow-md">
+              <div className="font-display text-lg font-bold text-violet-600 dark:text-violet-400" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>10+</div>
+              <div className="text-[11px] font-sans text-slate-600 dark:text-slate-400">Shipped Apps</div>
             </div>
-            <div className="rounded-xl border border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-3 backdrop-blur-md transition-transform duration-200 hover:-translate-y-1">
-              <div className="font-display text-lg font-bold text-emerald-400" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>100%</div>
-              <div className="text-[11px] font-sans text-slate-400">Type-Safe & RLS</div>
+            <div className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-950/60 p-3 backdrop-blur-md transition-transform duration-200 hover:-translate-y-1 shadow-sm dark:shadow-md">
+              <div className="font-display text-lg font-bold text-emerald-600 dark:text-emerald-400" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>100%</div>
+              <div className="text-[11px] font-sans text-slate-600 dark:text-slate-400">Type-Safe & RLS</div>
             </div>
           </motion.div>
 
@@ -688,8 +688,7 @@ export default function Hero() {
                 href="/cv.pdf"
                 download
                 data-cursor-label="Download Resume"
-                className="cursor-pointer rounded-full border border-white/15 px-7 py-3.5 text-xs font-mono font-medium text-slate-300 transition-all duration-200 hover:border-cyan-400 hover:text-cyan-400 hover:bg-cyan-500/10 backdrop-blur-md"
-                style={{ background: "var(--glass-bg)" }}
+                className="cursor-pointer rounded-full border border-slate-300 dark:border-white/15 px-7 py-3.5 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 bg-white/80 dark:bg-white/5 transition-all duration-200 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-cyan-50 dark:hover:bg-cyan-500/10 backdrop-blur-md shadow-sm"
               >
                 Download Resume
               </a>
@@ -706,7 +705,7 @@ export default function Hero() {
         >
           <SpotlightCard
             spotlightColor="rgba(6, 182, 212, 0.2)"
-            className="rounded-3xl border border-white/15 dark:border-white/15 bg-slate-950/85 backdrop-blur-2xl shadow-2xl overflow-hidden flex flex-col h-[460px]"
+            className="rounded-3xl border border-slate-300/80 dark:border-white/15 bg-slate-950/90 dark:bg-slate-950/85 backdrop-blur-2xl shadow-2xl overflow-hidden flex flex-col h-[460px]"
           >
             {/* Terminal Window Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-black/50 select-none">

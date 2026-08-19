@@ -388,12 +388,12 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-8 backdrop-blur-xl"
+                className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/60 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
               >
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-cyan-400 uppercase mb-3">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-cyan-600 dark:text-cyan-400 uppercase mb-3">
                   <Sparkles className="h-4 w-4" /> The Challenge & Context
                 </div>
-                <p className="font-sans text-base text-slate-300 leading-relaxed">
+                <p className="font-sans text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   {project.problem}
                 </p>
               </SpotlightCard>
@@ -408,12 +408,12 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-3xl border border-white/10 dark:border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-8 backdrop-blur-xl"
+                className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/60 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
               >
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-violet-400 uppercase mb-3">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-violet-600 dark:text-violet-400 uppercase mb-3">
                   <Layers className="h-4 w-4" /> Architecture & Engineering Approach
                 </div>
-                <p className="font-sans text-base text-slate-300 leading-relaxed">
+                <p className="font-sans text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   {project.approach}
                 </p>
               </SpotlightCard>
@@ -427,7 +427,7 @@ export default function ProjectDetail({
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex items-center gap-3 mb-6">
-                <span className="font-mono text-xs font-semibold tracking-widest text-cyan-400 uppercase">
+                <span className="font-mono text-xs font-semibold tracking-widest text-cyan-600 dark:text-cyan-400 uppercase">
                   DEEP DIVE: SYSTEM BREAKDOWN
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-r from-cyan-500/40 to-transparent" />
@@ -444,10 +444,10 @@ export default function ProjectDetail({
                   >
                     <SpotlightCard
                       spotlightColor="rgba(6, 182, 212, 0.15)"
-                      className="rounded-2xl border border-white/10 bg-slate-900/40 dark:bg-slate-950/60 p-6 backdrop-blur-xl"
+                      className="rounded-2xl border border-slate-200/60 dark:border-white/10 bg-slate-50/90 dark:bg-slate-950/60 p-6 backdrop-blur-xl shadow-md dark:shadow-none"
                     >
                       <div className="flex items-center gap-3 mb-3">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-mono text-xs font-bold">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold">
                           0{i + 1}
                         </span>
                         <h3
@@ -457,7 +457,7 @@ export default function ProjectDetail({
                           {sec.title}
                         </h3>
                       </div>
-                      <p className="font-sans text-sm text-slate-300 leading-relaxed pl-10">
+                      <p className="font-sans text-sm text-slate-700 dark:text-slate-300 leading-relaxed pl-10">
                         {sec.content}
                       </p>
                     </SpotlightCard>
@@ -475,17 +475,17 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor="rgba(52, 211, 153, 0.2)"
-                className="rounded-3xl border border-emerald-500/30 bg-emerald-950/10 p-8 backdrop-blur-xl"
+                className="rounded-3xl border border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/10 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
               >
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-emerald-400 uppercase mb-5">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase mb-5">
                   <Award className="h-4 w-4" /> Production Outcomes & Deliverables
                 </div>
 
                 <div className="space-y-3">
                   {project.results.map((res, i) => (
                     <div key={i} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span className="font-sans text-sm text-slate-200 leading-relaxed font-medium">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <span className="font-sans text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
                         {res}
                       </span>
                     </div>
@@ -503,15 +503,15 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor="rgba(249, 115, 22, 0.18)"
-                className="rounded-3xl border border-orange-500/25 bg-orange-950/10 p-8 backdrop-blur-xl"
+                className="rounded-3xl border border-orange-500/25 bg-orange-50/70 dark:bg-orange-950/10 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
               >
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-orange-400 uppercase mb-4">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-orange-600 dark:text-orange-400 uppercase mb-4">
                   <Activity className="h-4 w-4" /> Complex Challenges Overcome
                 </div>
                 <div className="space-y-3">
                   {project.challenges.map((c, i) => (
-                    <div key={i} className="flex items-start gap-3 text-sm font-sans text-slate-300">
-                      <span className="text-orange-400 font-mono font-bold mt-0.5">→</span>
+                    <div key={i} className="flex items-start gap-3 text-sm font-sans text-slate-700 dark:text-slate-300">
+                      <span className="text-orange-500 dark:text-orange-400 font-mono font-bold mt-0.5">→</span>
                       <span className="leading-relaxed">{c}</span>
                     </div>
                   ))}
@@ -528,13 +528,13 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-3xl border border-cyan-500/30 bg-cyan-950/15 p-8 backdrop-blur-xl"
+                className="rounded-3xl border border-cyan-500/30 bg-cyan-50/70 dark:bg-cyan-950/15 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
               >
-                <Quote className="h-6 w-6 text-cyan-400 mb-3" />
-                <p className="font-sans text-base italic text-slate-200 leading-relaxed">
+                <Quote className="h-6 w-6 text-cyan-600 dark:text-cyan-400 mb-3" />
+                <p className="font-sans text-base italic text-slate-800 dark:text-slate-200 leading-relaxed">
                   &ldquo;{project.learnings}&rdquo;
                 </p>
-                <div className="mt-4 font-mono text-xs text-cyan-400">
+                <div className="mt-4 font-mono text-xs text-cyan-600 dark:text-cyan-400 font-semibold">
                   — Architectural Takeaway & Engineering Reflection
                 </div>
               </SpotlightCard>
@@ -547,12 +547,12 @@ export default function ProjectDetail({
               {/* Tech Stack Breakdown Widget */}
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-2xl border border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg"
+                className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg"
               >
-                <div className="flex items-center gap-2 border-b border-white/10 pb-3 mb-4">
-                  <Terminal className="h-4 w-4 text-cyan-400" />
+                <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-3 mb-4">
+                  <Terminal className="h-4 w-4 text-cyan-500 dark:text-cyan-400" />
                   <h3
-                    className="font-display text-sm font-bold text-white uppercase tracking-wider"
+                    className="font-display text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   >
                     Tech Rationale
@@ -561,11 +561,11 @@ export default function ProjectDetail({
 
                 <div className="space-y-4">
                   {project.techDetails.map((td, i) => (
-                    <div key={td.name} className={i > 0 ? "pt-3 border-t border-white/5" : ""}>
-                      <div className="font-mono text-xs font-semibold text-cyan-300">
+                    <div key={td.name} className={i > 0 ? "pt-3 border-t border-slate-100 dark:border-white/5" : ""}>
+                      <div className="font-mono text-xs font-semibold text-cyan-600 dark:text-cyan-300">
                         {td.name}
                       </div>
-                      <div className="font-sans text-xs text-slate-400 leading-relaxed mt-1">
+                      <div className="font-sans text-xs text-slate-600 dark:text-slate-400 leading-relaxed mt-1">
                         {td.reason}
                       </div>
                     </div>
@@ -576,31 +576,31 @@ export default function ProjectDetail({
               {/* Quick Facts */}
               <SpotlightCard
                 spotlightColor="rgba(139, 92, 246, 0.2)"
-                className="rounded-2xl border border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg"
+                className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg"
               >
                 <h3
-                  className="font-display text-sm font-bold text-white uppercase tracking-wider border-b border-white/10 pb-3 mb-4"
+                  className="font-display text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider border-b border-slate-200 dark:border-white/10 pb-3 mb-4"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   Quick Specs
                 </h3>
 
                 <div className="space-y-3 text-xs font-mono">
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-slate-100 dark:border-white/5">
                     <span className="text-slate-500">Status</span>
-                    <span className="text-emerald-400">{statusConf.label}</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{statusConf.label}</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-slate-100 dark:border-white/5">
                     <span className="text-slate-500">Timeline</span>
-                    <span className="text-slate-300">{project.year}</span>
+                    <span className="text-slate-700 dark:text-slate-300 font-medium">{project.year}</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-slate-100 dark:border-white/5">
                     <span className="text-slate-500">Domain</span>
-                    <span className="text-cyan-400 uppercase">{project.category}</span>
+                    <span className="text-cyan-600 dark:text-cyan-400 uppercase font-semibold">{project.category}</span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-slate-500">Role</span>
-                    <span className="text-slate-300 truncate max-w-[170px]">{project.role.split("—")[0]}</span>
+                    <span className="text-slate-700 dark:text-slate-300 truncate max-w-[170px] font-medium">{project.role.split("—")[0]}</span>
                   </div>
                 </div>
               </SpotlightCard>
@@ -608,15 +608,15 @@ export default function ProjectDetail({
               {/* Get in touch card */}
               <SpotlightCard
                 spotlightColor="rgba(6, 182, 212, 0.25)"
-                className="rounded-2xl border border-cyan-500/30 bg-cyan-950/20 p-6 backdrop-blur-xl shadow-lg text-center"
+                className="rounded-2xl border border-cyan-500/30 bg-cyan-50/70 dark:bg-cyan-950/20 p-6 backdrop-blur-xl shadow-lg text-center"
               >
                 <h4
-                  className="font-display text-base font-bold text-white mb-1"
+                  className="font-display text-base font-bold text-slate-900 dark:text-white mb-1"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   Building something similar?
                 </h4>
-                <p className="font-sans text-xs text-slate-400 mb-4 leading-relaxed">
+                <p className="font-sans text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
                   Let&apos;s discuss system architecture, API scaling, or blockchain protocols.
                 </p>
                 <Magnetic strength={0.3} className="w-full">

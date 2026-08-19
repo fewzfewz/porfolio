@@ -75,7 +75,7 @@ export default function Footer() {
                 <button
                   key={link.href}
                   onClick={() => scrollTo(link.href.replace("#", ""))}
-                  className="font-sans text-sm text-slate-500 dark:text-slate-400 hover:text-slate-200 dark:hover:text-slate-200 transition-colors duration-150 cursor-pointer"
+                  className="font-sans text-sm text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-150 cursor-pointer"
                 >
                   {link.label}
                 </button>
@@ -83,10 +83,10 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 border-t mb-8" style={{ borderColor: "rgba(255,255,255,0.06)" }} />
+          <div className="mt-10 border-t mb-8" style={{ borderColor: "var(--glass-border)" }} />
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="font-sans text-xs text-slate-600">
+            <span className="font-sans text-xs text-slate-600 dark:text-slate-400">
               &copy; 2025 Fewzan Abdulkerim. Built with Next.js &amp; Tailwind.
             </span>
 
@@ -97,7 +97,7 @@ export default function Footer() {
                   href={link.href}
                   target={link.href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 dark:text-slate-400 hover:text-[#06b6d4] transition-all duration-150"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 dark:text-slate-400 hover:text-[#06b6d4] transition-all duration-150"
                   style={{
                     background: "var(--glass-bg)",
                     backdropFilter: "blur(12px)",
@@ -109,7 +109,7 @@ export default function Footer() {
                   }
                   onMouseLeave={(e) =>
                     (e.currentTarget.style.borderColor =
-                      "rgba(255,255,255,0.08)")
+                      "var(--glass-border)")
                   }
                 >
                   {link.icon}
@@ -117,7 +117,7 @@ export default function Footer() {
               ))}
             </div>
 
-            <span className="font-sans text-xs text-slate-600">
+            <span className="font-sans text-xs text-slate-600 dark:text-slate-400">
               Designed &amp; built by Fewzan
             </span>
           </div>
