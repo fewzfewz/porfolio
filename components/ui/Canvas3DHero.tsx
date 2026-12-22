@@ -46,6 +46,7 @@ export default function Canvas3DHero() {
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
+    if (resolvedTheme !== "dark" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
@@ -393,7 +394,7 @@ export default function Canvas3DHero() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 h-screen w-screen opacity-95 dark:opacity-95"
+      className="pointer-events-none fixed inset-0 z-0 hidden h-screen w-screen dark:block dark:opacity-10"
       style={{ willChange: "transform" }}
     />
   );

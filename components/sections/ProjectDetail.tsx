@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ExternalLink,
@@ -11,7 +10,6 @@ import {
   CheckCircle2,
   Quote,
   User,
-  Calendar,
   Layers,
   Cpu,
   Server,
@@ -29,44 +27,45 @@ import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import type { Project } from "@/lib/data";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import Magnetic from "@/components/ui/Magnetic";
+import ProjectShowcase from "@/components/ui/ProjectShowcase";
 
 const CATEGORY_STYLES: Record<
   string,
   { text: string; border: string; bg: string; spotlight: string; icon: React.ReactNode }
 > = {
   blockchain: {
-    text: "text-cyan-400",
+    text: "text-cyan-700 dark:text-cyan-300",
     border: "border-cyan-500/30",
     bg: "bg-cyan-500/10",
     spotlight: "rgba(6, 182, 212, 0.22)",
-    icon: <Cpu className="h-4 w-4 text-cyan-400" />,
+    icon: <Cpu className="h-4 w-4" />,
   },
   fullstack: {
-    text: "text-violet-400",
+    text: "text-violet-700 dark:text-violet-300",
     border: "border-violet-500/30",
     bg: "bg-violet-500/10",
     spotlight: "rgba(139, 92, 246, 0.22)",
-    icon: <Layers className="h-4 w-4 text-violet-400" />,
+    icon: <Layers className="h-4 w-4" />,
   },
   systems: {
-    text: "text-emerald-400",
+    text: "text-emerald-700 dark:text-emerald-300",
     border: "border-emerald-500/30",
     bg: "bg-emerald-500/10",
     spotlight: "rgba(52, 211, 153, 0.22)",
-    icon: <Server className="h-4 w-4 text-emerald-400" />,
+    icon: <Server className="h-4 w-4" />,
   },
   saas: {
-    text: "text-blue-400",
+    text: "text-blue-700 dark:text-blue-300",
     border: "border-blue-500/30",
     bg: "bg-blue-500/10",
     spotlight: "rgba(59, 130, 246, 0.22)",
-    icon: <Database className="h-4 w-4 text-blue-400" />,
+    icon: <Database className="h-4 w-4" />,
   },
 };
 
 const STATUS_CONFIG: Record<string, { dot: string; label: string }> = {
   live: { dot: "bg-emerald-400", label: "Production Live" },
-  "in-progress": { dot: "bg-cyan-400", label: "Active Research" },
+  "in-progress": { dot: "bg-cyan-400", label: "In Development" },
   completed: { dot: "bg-indigo-400", label: "Completed & Deployed" },
 };
 
@@ -79,7 +78,7 @@ const fadeUp = (delay: number) => ({
 function ProjectHeroMockup({ project }: { project: Project }) {
   if (project.image) {
     return (
-      <div className="relative w-full aspect-video rounded-3xl overflow-hidden border border-white/10 dark:border-white/10 shadow-2xl bg-slate-950">
+      <div className="relative w-full aspect-video rounded-3xl overflow-hidden border border-[var(--line)] shadow-2xl bg-[var(--surface)]">
         <Image
           src={project.image}
           alt={`${project.title} screenshot`}
@@ -88,9 +87,11 @@ function ProjectHeroMockup({ project }: { project: Project }) {
           sizes="(max-width: 1200px) 100vw, 1100px"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-transparent to-transparent opacity-80" />
       </div>
     );
+  }
+  if (project.id === "eduos" || project.id === "nebula") {
+    return <ProjectShowcase project={project.id} />;
   }
 
   if (project.id === "alferid") {
@@ -206,8 +207,8 @@ function ProjectHeroMockup({ project }: { project: Project }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
           <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
             <div className="text-xs font-mono text-slate-400 mb-1">System Reliability</div>
-            <div className="text-sm font-semibold text-white">100% Zero Security Incidents</div>
-            <div className="text-xs text-emerald-400 mt-1">Rigorous auth guards & schema tests</div>
+            <div className="text-sm font-semibold text-white">Role-based access</div>
+            <div className="text-xs text-emerald-400 mt-1">Auth guards and schema tests</div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
             <div className="text-xs font-mono text-slate-400 mb-1">Data Model</div>
@@ -217,13 +218,13 @@ function ProjectHeroMockup({ project }: { project: Project }) {
           <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
             <div className="text-xs font-mono text-slate-400 mb-1">Containerization</div>
             <div className="text-sm font-semibold text-white">Docker Compose Pipeline</div>
-            <div className="text-xs text-violet-300 mt-1">Zero works-on-my-machine friction</div>
+            <div className="text-xs text-violet-300 mt-1">Reproducible local setup</div>
           </div>
         </div>
 
         <div className="flex items-center justify-between text-xs font-mono text-slate-400 pt-3 border-t border-white/10">
           <span>Role: Technical Co-Founder & Lead</span>
-          <span className="text-violet-400">Full Lifecycle from Zero to Production</span>
+          <span className="text-violet-400">Architecture through deployment</span>
         </div>
       </div>
     );
@@ -251,10 +252,10 @@ export default function ProjectDetail({
   const statusConf = STATUS_CONFIG[project.status];
 
   return (
-    <main className="min-h-screen bg-background relative overflow-hidden pb-24">
+    <main className="min-h-screen bg-transparent relative overflow-hidden pb-24">
       {/* Background ambient lighting */}
       <div
-        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 z-0 h-[600px] w-[800px] rounded-full blur-[160px] opacity-20 dark:opacity-25"
+        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 z-0 hidden h-[600px] w-[800px] rounded-full blur-[160px] opacity-25 dark:block"
         style={{ background: `radial-gradient(circle, ${catStyle.spotlight} 0%, transparent 70%)` }}
       />
 
@@ -268,18 +269,18 @@ export default function ProjectDetail({
         >
           <button
             onClick={() => router.push("/#projects")}
-            className="group inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2 text-xs font-mono text-[var(--muted-text)] hover:text-[var(--site-accent)] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
             <span>Back to All Projects</span>
           </button>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-            <Link href="/" className="hover:text-slate-300 transition-colors">Home</Link>
+          <div className="flex items-center gap-2 text-xs font-mono text-[var(--muted-text)]">
+            <Link href="/" className="hover:text-[var(--foreground)] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/#projects" className="hover:text-slate-300 transition-colors">Projects</Link>
+            <Link href="/#projects" className="hover:text-[var(--foreground)] transition-colors">Projects</Link>
             <span>/</span>
-            <span className="text-cyan-400 font-semibold">{project.id}</span>
+            <span className="text-[var(--site-accent)] font-semibold">{project.id}</span>
           </div>
         </motion.div>
 
@@ -301,14 +302,14 @@ export default function ProjectDetail({
               </span>
 
               <span
-                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono text-slate-300 border border-white/10 bg-black/40 backdrop-blur-md"
+                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono text-[var(--foreground)] border border-[var(--line)] bg-[var(--surface)]"
               >
                 <span className={`h-2 w-2 rounded-full ${statusConf.dot} animate-pulse`} />
                 {statusConf.label}
               </span>
 
               {project.year && (
-                <span className="text-xs font-mono text-slate-400 ml-1">
+                <span className="text-xs font-mono text-[var(--muted-text)] ml-1">
                   {project.year}
                 </span>
               )}
@@ -322,15 +323,15 @@ export default function ProjectDetail({
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-mono text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-all duration-200 backdrop-blur-md"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 py-2.5 text-xs font-mono text-[var(--foreground)] hover:text-[var(--site-accent)] hover:border-[var(--site-accent)] transition-all duration-200"
                   >
                     <GitBranch className="h-4 w-4" />
                     <span>View Repository</span>
                   </a>
                 </Magnetic>
               ) : (
-                <span className="text-xs font-mono text-slate-500 border border-white/10 px-3 py-1.5 rounded-full bg-white/[0.02]">
-                  Private Client Repository
+                <span className="text-xs font-mono text-[var(--muted-text)] border border-[var(--line)] px-3 py-1.5 rounded-full bg-[var(--surface)]">
+                  Repository not linked
                 </span>
               )}
 
@@ -343,28 +344,25 @@ export default function ProjectDetail({
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-cyan-300 px-5 py-2.5 text-xs font-mono font-semibold text-[#0a0f1e] shadow-lg shadow-cyan-400/25 hover:brightness-110 transition-all duration-200"
                   >
                     <ExternalLink className="h-4 w-4" />
-                    <span>Live Deployment</span>
+                    <span>Open Web App</span>
                   </a>
                 </Magnetic>
               )}
             </div>
           </div>
 
-          <h1
-            className="font-display text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
+          <h1 className={`project-title project-title-${project.id} text-4xl md:text-6xl text-[var(--foreground)] tracking-tight`}>
             {project.title}
           </h1>
 
-          <p className="text-lg md:text-xl font-sans text-slate-400 leading-relaxed max-w-4xl">
+          <p className="text-lg md:text-xl font-sans text-[var(--muted-text)] leading-relaxed max-w-4xl">
             {project.tagline}
           </p>
 
           {/* Quick Meta chips */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono text-slate-300 border border-white/10 bg-white/5 backdrop-blur-md">
-              <User className="h-3.5 w-3.5 text-cyan-400" />
+            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono text-[var(--muted-text)] border border-[var(--line)] bg-[var(--surface)]">
+              <User className="h-3.5 w-3.5 text-[var(--site-accent)]" />
               <span>{project.role}</span>
             </span>
           </div>
@@ -388,10 +386,10 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-8 backdrop-blur-2xl shadow-xl dark:shadow-2xl"
+                className="case-card rounded-3xl border p-8"
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-cyan-600 dark:text-cyan-400 uppercase mb-3">
-                  <Sparkles className="h-4 w-4" /> The Challenge & Context
+                  <Sparkles className="h-4 w-4" /> The problem
                 </div>
                 <p className="font-sans text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   {project.problem}
@@ -408,10 +406,10 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 p-8 backdrop-blur-2xl shadow-xl dark:shadow-2xl"
+                className="case-card rounded-3xl border p-8"
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-violet-600 dark:text-violet-400 uppercase mb-3">
-                  <Layers className="h-4 w-4" /> Architecture & Engineering Approach
+                  <Layers className="h-4 w-4" /> What I built
                 </div>
                 <p className="font-sans text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   {project.approach}
@@ -428,7 +426,7 @@ export default function ProjectDetail({
             >
               <div className="flex items-center gap-3 mb-6">
                 <span className="font-mono text-xs font-semibold tracking-widest text-cyan-600 dark:text-cyan-400 uppercase">
-                  DEEP DIVE: SYSTEM BREAKDOWN
+                  HOW IT WORKS
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-r from-cyan-500/40 to-transparent" />
               </div>
@@ -444,7 +442,7 @@ export default function ProjectDetail({
                   >
                     <SpotlightCard
                       spotlightColor="rgba(6, 182, 212, 0.15)"
-                      className="rounded-2xl border border-slate-200/60 dark:border-white/10 bg-slate-50/90 dark:bg-slate-950/60 p-6 backdrop-blur-xl shadow-md dark:shadow-none"
+                      className="case-card rounded-2xl border p-6"
                     >
                       <div className="flex items-center gap-3 mb-3">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold">
@@ -475,10 +473,10 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor="rgba(52, 211, 153, 0.2)"
-                className="rounded-3xl border border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/10 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
+                className="case-card rounded-3xl border p-8"
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase mb-5">
-                  <Award className="h-4 w-4" /> Production Outcomes & Deliverables
+                  <Award className="h-4 w-4" /> What works today
                 </div>
 
                 <div className="space-y-3">
@@ -503,10 +501,10 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor="rgba(249, 115, 22, 0.18)"
-                className="rounded-3xl border border-orange-500/25 bg-orange-50/70 dark:bg-orange-950/10 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
+                className="case-card rounded-3xl border p-8"
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-orange-600 dark:text-orange-400 uppercase mb-4">
-                  <Activity className="h-4 w-4" /> Complex Challenges Overcome
+                  <Activity className="h-4 w-4" /> Hard parts
                 </div>
                 <div className="space-y-3">
                   {project.challenges.map((c, i) => (
@@ -528,14 +526,14 @@ export default function ProjectDetail({
             >
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-3xl border border-cyan-500/30 bg-cyan-50/70 dark:bg-cyan-950/15 p-8 backdrop-blur-xl shadow-lg dark:shadow-xl"
+                className="case-card rounded-3xl border p-8"
               >
                 <Quote className="h-6 w-6 text-cyan-600 dark:text-cyan-400 mb-3" />
                 <p className="font-sans text-base italic text-slate-800 dark:text-slate-200 leading-relaxed">
                   &ldquo;{project.learnings}&rdquo;
                 </p>
                 <div className="mt-4 font-mono text-xs text-cyan-600 dark:text-cyan-400 font-semibold">
-                  — Architectural Takeaway & Engineering Reflection
+                  — What I learned
                 </div>
               </SpotlightCard>
             </motion.div>
@@ -547,7 +545,7 @@ export default function ProjectDetail({
               {/* Tech Stack Breakdown Widget */}
               <SpotlightCard
                 spotlightColor={catStyle.spotlight}
-                className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg"
+                className="case-card rounded-2xl border p-6"
               >
                 <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-3 mb-4">
                   <Terminal className="h-4 w-4 text-cyan-500 dark:text-cyan-400" />
@@ -555,7 +553,7 @@ export default function ProjectDetail({
                     className="font-display text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   >
-                    Tech Rationale
+                    Technology choices
                   </h3>
                 </div>
 
@@ -576,13 +574,13 @@ export default function ProjectDetail({
               {/* Quick Facts */}
               <SpotlightCard
                 spotlightColor="rgba(139, 92, 246, 0.2)"
-                className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-slate-950/70 p-6 backdrop-blur-xl shadow-lg"
+                className="case-card rounded-2xl border p-6"
               >
                 <h3
                   className="font-display text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider border-b border-slate-200 dark:border-white/10 pb-3 mb-4"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
-                  Quick Specs
+                  At a glance
                 </h3>
 
                 <div className="space-y-3 text-xs font-mono">
@@ -608,7 +606,7 @@ export default function ProjectDetail({
               {/* Get in touch card */}
               <SpotlightCard
                 spotlightColor="rgba(6, 182, 212, 0.25)"
-                className="rounded-2xl border border-cyan-500/30 bg-cyan-50/70 dark:bg-cyan-950/20 p-6 backdrop-blur-xl shadow-lg text-center"
+                className="case-card rounded-2xl border p-6 text-center"
               >
                 <h4
                   className="font-display text-base font-bold text-slate-900 dark:text-white mb-1"
@@ -634,12 +632,12 @@ export default function ProjectDetail({
 
         {/* Related Projects Section */}
         {related.length > 0 && (
-          <div className="mt-20 pt-12 border-t border-white/10">
+          <div className="mt-20 pt-12 border-t border-[var(--line)]">
             <div className="flex items-center gap-3 mb-8">
-              <span className="font-mono text-xs font-semibold tracking-widest text-cyan-400 uppercase">
-                RELATED SYSTEMS & CODEBASES
+              <span className="eyebrow uppercase">
+                MORE PROJECTS
               </span>
-              <span className="h-px flex-1 bg-white/10" />
+              <span className="h-px flex-1 bg-[var(--line)]" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -647,30 +645,26 @@ export default function ProjectDetail({
                 <motion.div
                   key={r.id}
                   whileHover={{ y: -4 }}
-                  className="group cursor-pointer"
-                  onClick={() => router.push(`/projects/${r.id}`)}
+                  className="group"
                 >
                   <SpotlightCard
                     spotlightColor="rgba(6, 182, 212, 0.2)"
-                    className="h-full rounded-2xl border border-white/10 bg-slate-900/50 dark:bg-slate-950/70 p-6 backdrop-blur-xl transition-all duration-300 group-hover:border-cyan-500/40"
+                    className="case-card h-full rounded-2xl border p-6 transition-all duration-300 group-hover:border-[var(--site-accent)]"
                   >
-                    <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
+                    <div className="flex items-center justify-between text-xs font-mono text-[var(--site-accent)] mb-2">
                       <span className="uppercase">{r.category}</span>
                       <span>{r.year}</span>
                     </div>
-                    <h3
-                      className="font-display text-lg font-bold text-white group-hover:text-cyan-400 transition-colors"
-                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                    >
-                      {r.title}
-                    </h3>
-                    <p className="mt-2 font-sans text-xs text-slate-400 leading-relaxed line-clamp-2">
+                    <Link href={`/projects/${r.id}`} className="inline-block">
+                      <h3 className={`project-title project-title-${r.id} text-lg text-[var(--foreground)] transition-colors group-hover:text-[var(--site-accent)]`}>{r.title}</h3>
+                    </Link>
+                    <p className="mt-2 font-sans text-xs text-[var(--muted-text)] leading-relaxed line-clamp-2">
                       {r.description}
                     </p>
-                    <div className="mt-4 flex items-center gap-1.5 text-xs font-mono text-cyan-400">
-                      <span>View Deep Dive</span>
+                    <Link href={`/projects/${r.id}`} className="mt-4 flex items-center gap-1.5 text-xs font-mono text-[var(--site-accent)]">
+                      <span>Read case study</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                    </div>
+                    </Link>
                   </SpotlightCard>
                 </motion.div>
               ))}

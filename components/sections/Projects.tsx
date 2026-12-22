@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
@@ -14,22 +15,18 @@ import {
   Cpu,
   Server,
   Code2,
-  Sparkles,
-  Zap,
-  Activity,
-  CheckCircle2,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { projects, type Project } from "@/lib/data";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import Magnetic from "@/components/ui/Magnetic";
+import ProjectShowcase from "@/components/ui/ProjectShowcase";
 
 const TABS = [
-  { label: "All Systems", value: "all" },
-  { label: "Blockchain & Rust", value: "blockchain" },
-  { label: "Full-Stack", value: "fullstack" },
-  { label: "SaaS & Multi-Tenant", value: "saas" },
-  { label: "Enterprise Systems", value: "systems" },
+  { label: "All", value: "all" },
+  { label: "Blockchain", value: "blockchain" },
+  { label: "Web apps", value: "fullstack" },
+  { label: "Education", value: "saas" },
+  { label: "Operations", value: "systems" },
 ] as const;
 
 const CATEGORY_STYLES: Record<
@@ -42,7 +39,7 @@ const CATEGORY_STYLES: Record<
     bg: "bg-cyan-500/10",
     spotlight: "rgba(6, 182, 212, 0.25)",
     icon: <Cpu className="h-3.5 w-3.5 text-cyan-400" />,
-    label: "Blockchain Protocol",
+    label: "Blockchain",
   },
   fullstack: {
     text: "text-violet-400",
@@ -50,7 +47,7 @@ const CATEGORY_STYLES: Record<
     bg: "bg-violet-500/10",
     spotlight: "rgba(139, 92, 246, 0.25)",
     icon: <Layers className="h-3.5 w-3.5 text-violet-400" />,
-    label: "Full-Stack Architecture",
+    label: "Web application",
   },
   systems: {
     text: "text-emerald-400",
@@ -58,7 +55,7 @@ const CATEGORY_STYLES: Record<
     bg: "bg-emerald-500/10",
     spotlight: "rgba(52, 211, 153, 0.25)",
     icon: <Server className="h-3.5 w-3.5 text-emerald-400" />,
-    label: "Enterprise System",
+    label: "Operations software",
   },
   saas: {
     text: "text-blue-400",
@@ -66,7 +63,7 @@ const CATEGORY_STYLES: Record<
     bg: "bg-blue-500/10",
     spotlight: "rgba(59, 130, 246, 0.25)",
     icon: <Database className="h-3.5 w-3.5 text-blue-400" />,
-    label: "Multi-Tenant SaaS",
+    label: "Education platform",
   },
 };
 
@@ -81,16 +78,17 @@ function ProjectVisualPreview({ project }: { project: Project }) {
           className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 66vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/75 to-transparent" />
-        <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-20`} />
       </div>
     );
+  }
+  if (project.id === "eduos" || project.id === "nebula") {
+    return <div className="absolute inset-0 overflow-hidden"><ProjectShowcase project={project.id} compact /></div>;
   }
 
   if (project.id === "alferid") {
     return (
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-950/50 via-slate-950/70 to-[#0a0f1e] p-6 flex flex-col justify-start overflow-hidden">
-        <div className="rounded-2xl border border-emerald-500/30 bg-black/50 p-4 font-mono text-xs backdrop-blur-md transition-all duration-300 group-hover:border-emerald-400/50 shadow-lg">
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-slate-950 to-[#0a0f1e] p-6 flex flex-col justify-between overflow-hidden">
+        <div className="relative z-10 rounded-2xl border border-emerald-500/30 bg-black/50 p-4 font-mono text-xs backdrop-blur-md transition-all duration-300 group-hover:border-emerald-400/50 shadow-lg">
           <div className="flex items-center justify-between text-emerald-400 border-b border-emerald-500/20 pb-2.5 mb-2.5">
             <span className="flex items-center gap-1.5 font-semibold">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -113,36 +111,9 @@ function ProjectVisualPreview({ project }: { project: Project }) {
             </div>
           </div>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/60 to-transparent pointer-events-none" />
-      </div>
-    );
-  }
-
-  if (project.id === "eduos") {
-    return (
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-950/50 via-slate-950/70 to-[#0a0f1e] p-6 flex flex-col justify-start overflow-hidden">
-        <div className="rounded-2xl border border-blue-500/30 bg-black/50 p-4 font-mono text-xs backdrop-blur-md transition-all duration-300 group-hover:border-blue-400/50 shadow-lg">
-          <div className="flex items-center justify-between text-blue-400 border-b border-blue-500/20 pb-2.5 mb-2.5">
-            <span className="flex items-center gap-1.5 font-semibold">
-              <Database className="h-3.5 w-3.5 text-blue-400" />
-              .NET 10 Multi-Tenant Engine
-            </span>
-            <span className="text-[10px] text-emerald-400 bg-white/5 px-2 py-0.5 rounded-full">51 Entities</span>
-          </div>
-          <div className="text-slate-300 space-y-1.5 text-[11px]">
-            <div className="flex items-center justify-between">
-              <span className="text-slate-400">Dynamic Host:</span>
-              <span className="text-cyan-300">[school].eduos.app</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-slate-400">Isolation:</span>
-              <span className="text-violet-300">PostgreSQL RLS & Pooling</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-slate-400">Grading:</span>
-              <span className="text-emerald-400">Weighted GPA Calculator</span>
-            </div>
-          </div>
+        <div className="relative z-10 text-white">
+          <div className="text-[10px] font-mono uppercase tracking-[.2em] text-emerald-300">Quran center operations</div>
+          <div className="mt-1 font-['Fraunces'] text-3xl leading-tight">From each lesson<br />to every family.</div>
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/60 to-transparent pointer-events-none" />
       </div>
@@ -151,8 +122,8 @@ function ProjectVisualPreview({ project }: { project: Project }) {
 
   if (project.id === "allcan") {
     return (
-      <div className="absolute inset-0 bg-gradient-to-br from-violet-950/50 via-slate-950/70 to-[#0a0f1e] p-6 flex flex-col justify-start overflow-hidden">
-        <div className="rounded-2xl border border-violet-500/30 bg-black/50 p-4 font-mono text-xs backdrop-blur-md transition-all duration-300 group-hover:border-violet-400/50 shadow-lg">
+      <div className="absolute inset-0 bg-gradient-to-br from-violet-950 via-slate-950 to-[#0a0f1e] p-6 flex flex-col justify-between overflow-hidden">
+        <div className="relative z-10 rounded-2xl border border-violet-500/30 bg-black/50 p-4 font-mono text-xs backdrop-blur-md transition-all duration-300 group-hover:border-violet-400/50 shadow-lg">
           <div className="flex items-center justify-between text-violet-400 border-b border-violet-500/20 pb-2.5 mb-2.5">
             <span className="flex items-center gap-1.5 font-semibold">
               <Shield className="h-3.5 w-3.5 text-violet-400" />
@@ -171,9 +142,13 @@ function ProjectVisualPreview({ project }: { project: Project }) {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-400">Security:</span>
-              <span className="text-cyan-300">Zero Incident Track Record</span>
+              <span className="text-cyan-300">Role-based access</span>
             </div>
           </div>
+        </div>
+        <div className="relative z-10 text-white">
+          <div className="text-[10px] font-mono uppercase tracking-[.2em] text-violet-300">Product platform</div>
+          <div className="mt-1 font-display text-3xl font-semibold tracking-tight">Built with a team.<br />Built to be used.</div>
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/60 to-transparent pointer-events-none" />
       </div>
@@ -189,112 +164,50 @@ function ProjectVisualPreview({ project }: { project: Project }) {
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [hovered, setHovered] = useState(false);
-  const router = useRouter();
   const catStyle = CATEGORY_STYLES[project.category];
-
-  const sizeClass =
-    project.size === "large"
-      ? "lg:col-span-2 min-h-[360px] md:min-h-[400px]"
-      : project.size === "medium"
-        ? "min-h-[340px] md:min-h-[380px]"
-        : "min-h-[320px] md:min-h-[360px]";
-
-  const xOffset = index % 3 === 0 ? -35 : index % 3 === 2 ? 35 : 0;
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 40, x: xOffset }}
-      whileInView={{ opacity: 1, y: 0, x: 0 }}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.6, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className={`${sizeClass} group cursor-pointer`}
-      onClick={() => router.push(`/projects/${project.id}`)}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      whileHover={{ y: -6, scale: 1.01 }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.07 }}
+      className="group min-w-0"
     >
       <SpotlightCard
         spotlightColor={catStyle.spotlight}
-        className="h-full rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/65 dark:bg-slate-950/45 backdrop-blur-2xl shadow-xl dark:shadow-2xl transition-all duration-300 group-hover:border-cyan-500/40"
+        className="project-card h-full rounded-[26px] border transition-transform duration-300 group-hover:-translate-y-1"
       >
-        {/* Background / Mockup Visual Preview */}
-        <ProjectVisualPreview project={project} />
-
-        {/* Top Badges Header */}
-        <div className="relative z-10 p-6 flex items-start justify-between gap-3">
-          <div
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-mono font-medium border ${catStyle.bg} ${catStyle.text} ${catStyle.border} backdrop-blur-md shadow-sm`}
-          >
-            {catStyle.icon}
+        <div className="project-preview relative h-[245px] overflow-hidden">
+          <ProjectVisualPreview project={project} />
+          <span className="absolute left-5 top-5 z-10 rounded-full border border-white/15 bg-[#0d1729]/80 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
             {catStyle.label}
-          </div>
-
-          <div className="flex flex-wrap gap-1.5 justify-end">
-            {project.tech.slice(0, 3).map((t) => (
-              <span
-                key={t}
-                className="rounded-full px-2.5 py-0.5 text-[11px] font-mono text-slate-300 border border-white/10 bg-black/40 backdrop-blur-md"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+          </span>
+          <Link href={`/projects/${project.id}`} aria-label={`Read the ${project.title} case study`} className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-cyan-400" />
         </div>
-
-        {/* Hover Action Center Floating Pill */}
-        <AnimatePresence>
-          {hovered && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.85 }}
-              transition={{ duration: 0.2 }}
-              className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none"
-            >
-              <div className="flex items-center gap-2 rounded-full bg-cyan-400 text-[#0a0f1e] px-5 py-2.5 shadow-2xl shadow-cyan-400/50 font-mono text-xs font-bold">
-                <span>Explore Deep Dive</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Bottom Content Container */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 p-6 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/90 to-transparent">
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 font-medium mb-1.5">
+        <div className="project-copy flex min-h-[220px] flex-col p-6">
+          <div className="mb-3 flex items-center justify-between gap-3 text-[11px] font-medium uppercase tracking-[.12em] text-[var(--muted-text)]">
             <span>{project.year}</span>
-            <span>·</span>
-            <span>{project.role.split("—")[0]}</span>
+            <span>{project.status === "live" ? "Live" : project.status === "in-progress" ? "In progress" : "Completed"}</span>
           </div>
-
-          <h3
-            className="font-display text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
-            {project.title}
-          </h3>
-
-          <p className="mt-1.5 font-sans text-sm text-slate-300/85 leading-relaxed line-clamp-2">
-            {project.description}
-          </p>
-
-          <div className="mt-4 flex items-center justify-between pt-3 border-t border-white/10">
-            <span className="font-mono text-xs text-slate-400 flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-              {project.status === "live" ? "Production Live" : project.status === "in-progress" ? "Active Protocol R&D" : "Deployed"}
-            </span>
-
-            <div className="flex items-center gap-2.5">
+          <Link href={`/projects/${project.id}`} className="group/title inline-flex items-start justify-between gap-4">
+            <h3 className={`project-title project-title-${project.id} text-2xl leading-tight text-[var(--foreground)]`}>{project.title}</h3>
+            <ArrowUpRight size={19} className="mt-1 shrink-0 text-[var(--muted-text)] transition-transform group-hover/title:-translate-y-1 group-hover/title:translate-x-1" />
+          </Link>
+          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[var(--muted-text)]">{project.tagline}</p>
+          <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--line)] pt-4">
+            <div className="flex flex-wrap gap-1.5">
+              {project.tech.slice(0, 3).map((tech) => <span key={tech} className="project-tech rounded-full px-2.5 py-1 text-[10px] font-medium">{tech}</span>)}
+            </div>
+            <div className="flex shrink-0 gap-1">
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-cyan-400 transition-colors p-1.5 rounded-full hover:bg-white/10"
-                  onClick={(e) => e.stopPropagation()}
+                  className="project-icon-link rounded-full p-1.5"
                   aria-label="View source on GitHub"
                 >
                   <GitBranch className="h-4 w-4" />
@@ -305,9 +218,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-cyan-400 transition-colors p-1.5 rounded-full hover:bg-white/10"
-                  onClick={(e) => e.stopPropagation()}
-                  aria-label="View Live Deployment"
+                  className="project-icon-link rounded-full p-1.5"
+                  aria-label="Open web app"
                 >
                   <ExternalLink className="h-4 w-4" />
                 </a>
@@ -323,15 +235,16 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 export default function Projects() {
   const [activeTab, setActiveTab] = useState<string>("all");
 
+  const priority = ["eduos", "nebula", "alferid", "allcan", "factory-mgmt"];
   const filtered = projects
     .filter((p) => activeTab === "all" || p.category === activeTab)
-    .sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1));
+    .sort((a, b) => priority.indexOf(a.id) - priority.indexOf(b.id));
 
   return (
     <section id="projects" className="py-24 px-6 md:px-12 lg:px-24 bg-transparent relative overflow-hidden">
       {/* Background ambient lighting */}
       <div
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 z-0 h-[700px] w-[800px] rounded-full blur-[160px] opacity-15 dark:opacity-20"
+        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 z-0 hidden h-[700px] w-[800px] rounded-full blur-[160px] opacity-20 dark:block"
         style={{ background: "radial-gradient(circle, rgba(6,182,212,0.4) 0%, rgba(139,92,246,0.3) 100%)" }}
       />
 
@@ -343,8 +256,8 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-3">
-            <span className="font-sans text-xs font-semibold tracking-widest text-cyan-400 uppercase">
-              SELECTED WORK & ARCHITECTURE
+            <span className="eyebrow uppercase">
+              SELECTED WORK / PROJECTS
             </span>
             <span className="h-px w-12 bg-cyan-400" />
           </div>
@@ -352,10 +265,10 @@ export default function Projects() {
             className="mt-4 font-display text-4xl font-bold text-slate-900 dark:text-white md:text-5xl"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
-            Featured Engineering Projects
+            Selected projects
           </h2>
           <p className="mt-2 font-sans text-base text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed">
-            Production platforms, multi-tenant architectures, and blockchain systems built from zero to scale.
+            A closer look at the software I have built, from school operations to protocol research.
           </p>
         </motion.div>
 
@@ -400,7 +313,7 @@ export default function Projects() {
         {/* Projects Grid */}
         <motion.div
           layout
-          className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((project, i) => (

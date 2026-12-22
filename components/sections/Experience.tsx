@@ -9,8 +9,6 @@ import {
   Download,
   ChevronRight,
   ArrowRight,
-  CheckCircle2,
-  Sparkles,
   Calendar,
   MapPin,
 } from "lucide-react";
@@ -45,7 +43,7 @@ const timelineItems: TimelineItem[] = [
     highlights: [
       "Designed and built the full system architecture from zero",
       "Led a cross-functional development team & PR reviews",
-      "Shipped a multi-role platform serving thousands of active users",
+      "Shipped a multi-role web platform",
       "Engineered backend API design, database modeling, and DevOps pipelines",
     ],
     tech: ["NestJS", "Next.js", "PostgreSQL", "Docker", "Prisma", "Redis"],
@@ -76,17 +74,17 @@ const timelineItems: TimelineItem[] = [
     title: "Nebula Blockchain — Independent Protocol R&D",
     organization: "Personal Project",
     location: "Addis Ababa, Ethiopia",
-    period: "2023",
-    current: false,
+    period: "2023 — Present",
+    current: true,
     description:
-      "Independently researched and built a proof-of-work blockchain from scratch in Rust to deeply understand how blockchain systems work at the protocol level.",
+      "Building a Rust layer-1 devnet with stake-weighted BFT consensus, EVM execution, and developer tooling.",
     highlights: [
-      "Implemented custom proof-of-work consensus mechanism with target difficulty adjustment",
-      "Built P2P node networking and gossip peer discovery protocol",
-      "Designed UTXO-based transaction model and mempool validator",
-      "Implemented wallet, ECDSA signing, and cryptographic verification",
+      "Implemented Tendermint-style BFT consensus with commit certificates",
+      "Built libp2p gossip networking and block synchronization",
+      "Integrated account-based native transfers and revm EVM execution",
+      "Added ML-DSA-65 signatures, wallet, explorer, and SDK tooling",
     ],
-    tech: ["Rust", "P2P Networking", "Cryptography", "UTXO", "SHA-256"],
+    tech: ["Rust", "BFT", "libp2p", "revm", "ML-DSA-65"],
     color: "#8b5cf6",
   },
   {
@@ -259,7 +257,7 @@ export default function Experience() {
             >
               <div className="flex items-center gap-3">
                 <span className="font-sans text-xs font-semibold tracking-widest text-cyan-600 dark:text-cyan-400 uppercase">
-                  CAREER & MILESTONES
+                  EXPERIENCE / WORK
                 </span>
                 <span className="h-px w-12 bg-cyan-500" />
               </div>
@@ -267,12 +265,10 @@ export default function Experience() {
                 className="mt-4 font-display text-4xl font-bold text-slate-900 dark:text-white md:text-5xl"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Where I&apos;ve
-                <br />
-                Been Building
+                Work & education
               </h2>
               <p className="mt-3 font-sans text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                A timeline of startup leadership, system engineering, and protocol research.
+                Roles and projects that shaped how I build software.
               </p>
 
               {/* Status summary widget */}
@@ -332,19 +328,6 @@ export default function Experience() {
                 className="absolute left-[20px] top-0 bottom-0 w-[2px] origin-top bg-gradient-to-b from-cyan-400 via-violet-400 to-transparent shadow-[0_0_12px_rgba(6,182,212,0.6)]"
               />
 
-              {/* Animated Traveling Laser Light Pulse */}
-              <motion.div
-                animate={{
-                  top: ["0%", "92%"],
-                  opacity: [0, 1, 1, 0],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="absolute left-[20px] w-[3px] h-20 -translate-x-1/2 bg-gradient-to-b from-transparent via-cyan-300 to-transparent rounded-full blur-[0.5px] pointer-events-none shadow-[0_0_12px_#06b6d4]"
-              />
 
               <div className="relative">
                 {timelineItems.map((item, i) => (
@@ -384,10 +367,10 @@ export default function Experience() {
                         className="font-display text-base font-bold text-cyan-600 dark:text-cyan-400"
                         style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                       >
-                        Currently Architecting
+                        Current work
                       </h3>
                       <p className="font-sans text-xs text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">
-                        Multi-tenant School Management System (EduOS) + Zero-Knowledge Proofs in Rust
+                        EduOS multi-school platform and Nebula protocol research
                       </p>
                     </div>
                     <ArrowRight className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0" />

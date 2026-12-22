@@ -64,7 +64,9 @@ export const projects: Project[] = [
       }
     ],
     category: "fullstack",
+    liveUrl: "https://sururqurancenter.com/",
     githubUrl: "https://github.com/allcantech/Al-Ferid-hifz",
+    image: "/projects/surur-site.png",
     featured: true,
     size: "large",
     gradient: "from-emerald-500/20 to-indigo-500/20",
@@ -113,86 +115,47 @@ export const projects: Project[] = [
   {
     id: "nebula",
     title: "Nebula Blockchain",
-    tagline:
-      "A proof-of-work blockchain built from scratch in Rust.",
-    description:
-      "Nebula is a fully functioning blockchain written in Rust with custom consensus, peer networking, and transaction model.",
-    tech: ["Rust", "P2P Networking", "Proof-of-Work", "UTXO", "Cryptography"],
+    tagline: "A Rust layer-1 devnet with stake-weighted BFT consensus, EVM execution, and post-quantum signatures.",
+    description: "Built Nebula as a sovereign layer-1 blockchain: a Tendermint-style BFT engine, libp2p networking, RocksDB state, revm EVM execution, staking and governance, a bridge prototype, and developer-facing wallet, explorer, RPC, and SDK tooling. It remains a pre-mainnet devnet without an external security audit.",
+    tech: ["Rust", "BFT Consensus", "revm EVM", "libp2p", "RocksDB", "ML-DSA-65"],
     techDetails: [
-      {
-        name: "Rust",
-        reason:
-          "Memory safety without garbage collection — critical for consensus-level code where a single bug can corrupt the chain.",
-      },
-      {
-        name: "Proof-of-Work",
-        reason:
-          "Chosen for its simplicity and battle-tested nature as a consensus mechanism for a learning-focused blockchain.",
-      },
-      {
-        name: "P2P Networking",
-        reason:
-          "Nodes need to discover and sync with peers without a central server — required building a custom peer discovery layer.",
-      },
-      {
-        name: "UTXO Model",
-        reason:
-          "Follows Bitcoin's transaction model — each output is consumed exactly once, making double-spend prevention explicit.",
-      },
-      {
-        name: "Cryptography",
-        reason:
-          "SHA-256 for block hashing, ECDSA for transaction signing — implemented using audited Rust crates.",
-      },
+      { name: "Rust + Tokio", reason: "The node, consensus, networking, and execution layers are written in Rust; Tokio coordinates asynchronous node work." },
+      { name: "Stake-weighted BFT", reason: "A Tendermint-style propose, prevote, and precommit engine finalizes blocks with more than two thirds of validator stake." },
+      { name: "revm EVM", reason: "Ethereum-compatible contract execution uses revm alongside native transfers and an account-based ledger." },
+      { name: "libp2p + RocksDB", reason: "Gossipsub carries consensus messages and transactions; RocksDB persists chain state and blocks." },
+      { name: "ML-DSA-65 + ML-KEM-768", reason: "Post-quantum signatures protect chain messages, while ML-KEM secures peer key agreement in the current design." },
     ],
     category: "blockchain",
-    githubUrl: "https://github.com/fewzfewz",
-    image: "/projects/nebula.png",
+    liveUrl: "https://nebulafrontend.vercel.app/",
+    image: "/projects/nebula-site.png",
+    githubUrl: "https://github.com/fewzfewz/scratchBlockchain",
     featured: true,
     size: "large",
     gradient: "from-cyan-500/20 to-violet-500/20",
     status: "in-progress",
-    year: "2023",
+    year: "2023 — Present",
     role: "Solo Engineer — Architecture, Implementation, Research",
-    problem:
-      "Most blockchain tutorials give you a simplified toy implementation that skips the hard parts — consensus edge cases, peer synchronization, and a real transaction model. I wanted to understand how a blockchain actually works at the protocol level, not just conceptually.",
-    approach:
-      "Built Nebula incrementally: starting with a basic chain data structure, then adding proof-of-work mining, then the UTXO transaction model, then peer networking last. Each layer was tested independently before adding the next. Rust was chosen deliberately — its ownership model forces you to think carefully about data flow, which matters enormously when building systems where correctness is the entire point.",
+    problem: "A chain is more than block production: validators must agree on one state transition, recover after failures, reject invalid traffic, and expose usable developer tools. I built Nebula to work through those protocol and product problems end to end.",
+    approach: "Separated consensus, execution, networking, storage, RPC, and frontend concerns in a Rust workspace. The running node is a monolithic layer-1: every validator executes and stores blocks. Iterated with multi-node simulations, local validator clusters, load tests, and a security review; the project remains pre-mainnet until long-running public testing and an external audit are complete.",
     sections: [
-      {
-        title: "Consensus Mechanism",
-        content:
-          "Implemented a proof-of-work system where miners compete to find a nonce that produces a block hash below a target difficulty. The difficulty adjusts every 10 blocks based on actual vs target block time — keeping block production roughly consistent regardless of network hash rate changes.",
-      },
-      {
-        title: "Transaction Model",
-        content:
-          "Chose the UTXO model over account-based because it makes double-spend prevention explicit and auditable. Each transaction consumes one or more unspent outputs and creates new ones. The mempool holds unconfirmed transactions and validates each against the current UTXO set before acceptance.",
-      },
-      {
-        title: "P2P Networking",
-        content:
-          "Nodes connect to a configurable list of seed peers on startup. From there, peer discovery propagates via a gossip protocol — each node shares its known peers list with new connections. Block and transaction broadcasting uses a flood-fill approach with seen-message deduplication to prevent infinite loops.",
-      },
-      {
-        title: "Wallet & Signing",
-        content:
-          "Each wallet is an ECDSA keypair. The public key hashes to a wallet address. Transactions are signed with the private key and verified by nodes before entering the mempool. The signing implementation uses the k256 crate — a pure-Rust secp256k1 implementation.",
-      },
+      { title: "Consensus & Finality", content: "Stake-weighted proposers enter Tendermint-style propose, prevote, and precommit rounds. Blocks carry commit certificates, validators persist a signing watermark before broadcasting, and sync validates certificates against trusted validator sets. Multi-node simulations exercise partitions, restarts, and equivocation." },
+      { title: "Execution & State", content: "The account-based ledger runs native transfers and revm EVM contracts. Block execution stages state changes atomically, validates roots and gas accounting, and stores chain data in RocksDB. Staking, delegation, governance, and an EIP-1559-style fee model sit on the same state transition." },
+      { title: "Network & Recovery", content: "libp2p Gossipsub distributes transactions and consensus messages with peer scoring and validation before forwarding. Node synchronization verifies block links and certificates; checkpoint and snapshot tooling helps new nodes recover without replaying every historical block." },
+      { title: "Post-Quantum Security", content: "ML-DSA-65 signatures are used for transactions and consensus messages, and ML-KEM-768 protects peer key agreement. The Ethereum bridge still has a trusted relayer model and classical contracts, so this is not a claim of complete end-to-end post-quantum security." },
+      { title: "Developer Surface", content: "The React frontend includes a wallet, block explorer, staking, governance, faucet, bridge, and contract tools. JSON-RPC, OpenAPI docs, and JavaScript and Python SDKs make the local devnet accessible to applications." },
     ],
     results: [
-      "Fully functional blockchain that mines real blocks and validates transactions",
-      "Multiple nodes can sync and reach consensus across a local network",
-      "Transaction signing and verification working end-to-end",
-      "Deep understanding of consensus, networking, and cryptographic primitives gained",
+      "Working local multi-validator devnet with BFT finality and synchronized state roots",
+      "EVM contract deployment and native transfers exposed through RPC and a web app",
+      "Wallet, explorer, bridge prototype, staking, governance, SDKs, and developer docs",
+      "Pre-mainnet research system; no external audit or real-value production deployment",
     ],
     challenges: [
-      "Chain reorganization when two nodes mine a block simultaneously — solved with a longest-chain rule and reorg detection",
-      "Peer sync on node startup — a new node needs to download and validate the entire chain history before participating",
-      "Rust's borrow checker requiring careful redesign of the mempool data structure to allow concurrent read access",
+      "Consensus safety across partitions and restarts required persisted signing state and multi-node simulation",
+      "Keeping EVM and native execution on one canonical ledger exposed state-root and balance bugs during devnet testing",
+      "Bridge custody and relayer trust remain sensitive; the code needs external review before handling real value",
     ],
-    learnings:
-      "Building Nebula made abstract blockchain concepts concrete. The hardest part wasn't the cryptography — it was the networking layer and handling chain reorganizations correctly. Rust's strictness was a feature, not a barrier: it caught race conditions at compile time that would have been nightmarish to debug at runtime.",
+    learnings: "A protocol is only as credible as its failure testing. Multi-node runs and an adversarial review found issues that a happy-path single node could not reveal. The next milestone is a sustained public testnet and an independent security audit.",
   },
   {
     id: "allcan",
@@ -231,7 +194,8 @@ export const projects: Project[] = [
     ],
     category: "fullstack",
     githubUrl: "https://github.com/fewzfewz",
-    // image: "/projects/allcan.png",
+    liveUrl: "https://allcandevcenter.com/",
+    image: "/projects/allcan-site.png",
     featured: true,
     size: "large",
     gradient: "from-violet-500/20 to-pink-500/20",
@@ -261,7 +225,7 @@ export const projects: Project[] = [
     ],
     results: [
       "Shipped a production platform serving real users",
-      "Zero critical security incidents since launch",
+      "Role-based access and authenticated API flows",
       "Codebase remained maintainable through multiple feature additions",
       "Team of developers onboarded successfully to the architecture",
     ],
@@ -275,9 +239,9 @@ export const projects: Project[] = [
   },
   {
     id: "eduos",
-    title: "EduOS — Multi-Tenant School Management SaaS",
-    tagline: "Built a production multi-tenant platform powering schools from nursery to university — isolated databases, role-based dashboards, Ethiopian payment rails, and a trilingual portal for students, parents, and staff.",
-    description: "Designed and shipped EduOS, a multi-tenant school management SaaS serving the Ethiopian education market. Every registered school gets an auto-provisioned PostgreSQL database with Row-Level Security, a customizable academic structure, and seven integrated portals — admin, teacher, student, parent, accountant, nurse, and superadmin. Covers academics, attendance, finance, library, HR, certificates, and communication with JWT auth, Redis caching, and real-time notifications.",
+    title: "EduOS — Multi-School Management System",
+    tagline: "One operating system for many schools: isolated data, connected role workspaces, digital exams, and local school operations.",
+    description: "Built a multi-school management platform for Ethiopian education with a live web app and an in-development React Native / Expo mobile app. Each school is provisioned with a dedicated PostgreSQL database; the system connects admissions, academics, digital exams, early years, finance, HR, messaging, and campus operations across role-specific experiences.",
     tech: [".NET 10", "PostgreSQL", "Next.js 16", "React Native", "TypeScript", "Redis"],
     techDetails: [
       {
@@ -294,7 +258,7 @@ export const projects: Project[] = [
       },
       {
         name: "React Native + Expo",
-        reason: "Cross-platform mobile app for parents and students sharing the same API contract as the web dashboard. Auth tokens and session logic mirror the frontend so users switch devices seamlessly."
+        reason: "In-development mobile app with school login, role-aware home screens, teacher attendance, student and parent views, and focused staff utilities. It shares the web platform's API."
       },
       {
         name: "Redis + Hybrid Caching",
@@ -306,16 +270,21 @@ export const projects: Project[] = [
       }
     ],
     category: "saas",
+    liveUrl: "https://multi-school-management-system-tawny.vercel.app/",
+    image: "/projects/eduos-site.png",
     githubUrl: "",
     featured: true,
     size: "large",
     gradient: "from-blue-500/20 to-violet-500/20",
-    status: "live",
+    status: "in-progress",
     year: "2025 — Present",
     role: "Full-Stack Developer — Architecture, Backend, Frontend, Mobile, DevOps",
     problem: "Ethiopian schools run on spreadsheets, paper registers, and fragmented apps. A nursery, a primary school, and a university each need different academic structures — grade levels, subjects, exam types, grading rules — but share common needs: attendance, fee collection, library, HR, and parent communication. Generic ERPs force schools into rigid molds; single-tenant apps don't scale across institutions.",
-    approach: "Designed a two-tier database architecture — a platform database for tenant management and subscriptions, then one PostgreSQL database per school provisioned on registration. Each school's database mirrors the same schema, but data never crosses tenant boundaries (enforced by EF Core global query filters and PostgreSQL RLS). Built the backend in .NET 10 layered as Domain, Application, Infrastructure, and WebApi, with 17 feature modules plus a dedicated Grading module for term-based assessment, GPA calculation, and report cards. The Next.js frontend uses `[schoolCode]` dynamic routing so each school gets its own branded URL space, with role-based navigation mapped to permissions. Mobile apps in React Native cover the parent and student experience. Stripe + Chapa handle payments; Redis caches tenant connection strings; Docker Compose ties it all together for single-command deployment.",
+    approach: "Designed a two-tier database architecture — a platform database for tenant management and subscriptions, then one PostgreSQL database per school provisioned on registration. Each school's database mirrors the same schema, but data never crosses tenant boundaries (enforced by EF Core global query filters and PostgreSQL RLS). Built the backend in .NET 10 layered as Domain, Application, Infrastructure, and WebApi, with 17 feature modules plus a dedicated Grading module for term-based assessment, GPA calculation, and report cards. The Next.js frontend uses `[schoolCode]` dynamic routing so each school gets its own branded URL space, with role-based navigation mapped to permissions. An in-development React Native / Expo app extends school login and role-aware workflows to mobile. Stripe + Chapa handle payments; Redis caches tenant connection strings; Docker Compose ties it all together for single-command deployment.",
     sections: [
+      { title: "Digital Exams & Lab Check-in", content: "Teachers build MCQ and short-answer papers, assign an exam to multiple sections, set availability windows and timers, and review written responses. MCQs auto-grade; approved results sync to the gradebook. A short-lived lab code lets students take exams on shared school computers without leaving a personal session on the kiosk." },
+      { title: "Early Years & Family Diary", content: "The kindergarten workflow records milestones, observations, daily diaries, care logs, funded hours, and staff-to-child ratios. Families can follow and comment on parent-visible diary entries, while staff prepare two-year checks and profile reports." },
+      { title: "Real-Time School Messaging", content: "SignalR-backed chats, groups, channels, section conversations, attachments, reactions, presence, typing indicators, and read receipts connect staff, students, and parents inside their school context." },
       {
         title: "Multi-Tenant Infrastructure",
         content: "Schools register via a self-service onboarding flow. The platform provisions a dedicated PostgreSQL database, runs all migrations via EF Core, seeds default academic structures (grade levels, subjects, grading rules based on school type), and caches the connection string in Redis. Every API request passes through TenantMiddleware, which resolves the tenant from the URL, header, or subdomain and sets the tenant context. EF Core global query filters auto-scope all queries by TenantId; PostgreSQL RLS via RlsDbConnectionInterceptor provides database-level enforcement as a second layer."
@@ -334,7 +303,7 @@ export const projects: Project[] = [
       },
       {
         title: "Trilingual Web & Mobile Portals",
-        content: "Locale files support English, Arabic, and Amharic across the dashboard, with school-level locale preference. Parents and students get dedicated portals (web + React Native mobile) to view grades, attendance, timetable, fee status, and announcements — no login required beyond their school code and credentials. The mobile apps share the same API and auth flow as the web dashboard."
+        content: "The web dashboard supports school-specific routes and role workspaces, with locale files for English, Arabic, and Amharic. The separate React Native / Expo app is under development: it has school login, a role-aware home, teacher attendance, student and parent views, notifications, and focused Finance, Clinic, and Staff utilities. Attendance can queue in SQLite for later sync; release builds and full translation are still pending."
       },
       {
         title: "Payment Integrations & Subscription Billing",
@@ -342,12 +311,12 @@ export const projects: Project[] = [
       }
     ],
     results: [
-      "Multi-tenant platform ready for production deployment with Docker Compose",
+      "Multi-school MVP with Docker Compose deployment tooling and role-specific workspaces",
       "Auto-provisioning: each registered school gets an isolated PostgreSQL database with full schema and seed data",
       "35+ EF Core migrations covering the platform schema and 51 domain entities",
       "30+ dashboard pages across admin, superadmin, student, and parent portals",
-      "React Native mobile apps for parent and student with shared API contract",
-      "Stripe + Chapa dual payment integration for Ethiopian and international transactions",
+      "In-development React Native / Expo app with teacher, student, parent, and staff workflows",
+      "Local payment, invoicing, subscription plans, and payroll workflows",
       "Row-Level Security enforced at the PostgreSQL connection level across tenant databases"
     ],
     challenges: [

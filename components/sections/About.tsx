@@ -1,64 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
-import { Quote, Sparkles } from "lucide-react";
-import SpotlightCard from "@/components/ui/SpotlightCard";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Quote } from "lucide-react";
 import Magnetic from "@/components/ui/Magnetic";
 
-const STATS = [
-  { value: 2, suffix: "+", label: "Years Experience" },
-  { value: 10, suffix: "+", label: "Projects Shipped" },
-  { value: 1, suffix: "", label: "Rust Blockchain" },
-  { value: Infinity, suffix: "", label: "Curiosity & Grit" },
-];
-
-function AnimatedStat({ stat }: { stat: (typeof STATS)[number] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
-
-  if (!isFinite(stat.value)) {
-    return (
-      <SpotlightCard
-        spotlightColor="rgba(6, 182, 212, 0.2)"
-        className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-950/60 p-4 text-center cursor-default backdrop-blur-md transition-all duration-300 hover:border-cyan-500/40 shadow-sm dark:shadow-md"
-      >
-        <div
-          className="font-display text-2xl font-bold text-cyan-600 dark:text-cyan-400"
-          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-        >
-          ∞
-        </div>
-        <div className="mt-1 font-sans text-xs text-slate-600 dark:text-slate-400">{stat.label}</div>
-      </SpotlightCard>
-    );
-  }
-
-  const mv = useMotionValue(0);
-  const spring = useSpring(mv, { stiffness: 50, damping: 20 });
-  const rounded = useTransform(spring, (v) => Math.round(v));
-
-  if (inView) mv.set(stat.value);
-
-  return (
-    <div ref={ref}>
-      <SpotlightCard
-        spotlightColor="rgba(6, 182, 212, 0.2)"
-        className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-950/60 p-4 text-center cursor-default backdrop-blur-md transition-all duration-300 hover:border-cyan-500/40 shadow-sm dark:shadow-md"
-      >
-        <div
-          className="font-display text-2xl font-bold text-cyan-600 dark:text-cyan-400 flex items-center justify-center gap-0.5"
-          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-        >
-          <motion.span>{rounded}</motion.span>
-          <span>{stat.suffix}</span>
-        </div>
-        <div className="mt-1 font-sans text-xs text-slate-600 dark:text-slate-400">{stat.label}</div>
-      </SpotlightCard>
-    </div>
-  );
-}
+const FOCUS = ["School software", "Backend systems", "Rust protocols", "Product delivery"];
 
 function InteractiveTiltAvatar() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -178,15 +126,15 @@ export default function About() {
             <InteractiveTiltAvatar />
 
             <div className="mt-8 grid grid-cols-2 gap-3 max-w-sm mx-auto">
-              {STATS.map((stat, i) => (
+              {FOCUS.map((focus, i) => (
                 <motion.div
-                  key={i}
+                  key={focus}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
                 >
-                  <AnimatedStat stat={stat} />
+                  <div className="case-card flex min-h-20 items-center justify-center rounded-xl border p-4 text-center text-sm font-semibold text-[var(--foreground)]">{focus}</div>
                 </motion.div>
               ))}
             </div>
@@ -200,32 +148,19 @@ export default function About() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col justify-center"
           >
-            <h2
-              className="font-display text-3xl font-bold text-slate-900 dark:text-white md:text-5xl leading-tight"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-            >
-              I engineer <span className="text-cyan-600 dark:text-cyan-400">robust systems</span>,
-              <br />
-              not just <span className="text-violet-600 dark:text-violet-400">code</span>.
+            <h2 className="font-display text-3xl font-bold text-[var(--foreground)] md:text-5xl leading-tight">
+              I build software people can rely on.
             </h2>
 
             <div className="mt-6 space-y-4 font-sans text-base text-slate-600 dark:text-slate-400 leading-relaxed">
               <p>
-                I&apos;m a full-stack and blockchain engineer based in Addis
-                Ababa, Ethiopia. As technical co-founder at AllCan, I shaped
-                the core architecture, led full-stack engineering, and delivered
-                fault-tolerant products to thousands of active users.
+                I&apos;m a full-stack engineer based in Addis Ababa. At AllCan, I work across product architecture, backend development, and deployment.
               </p>
               <p>
-                My focus centers on the intersection of deep backend architecture and
-                protocol-level systems design. From multi-tenant SaaS platforms (.NET 10 & NestJS) to{" "}
-                <span className="text-cyan-600 dark:text-cyan-400 font-medium">Nebula</span> — a
-                proof-of-work blockchain I engineered from the ground up in{" "}
-                <span className="text-violet-600 dark:text-violet-400 font-medium">Rust</span> — I
-                strive to master data integrity, concurrency, and protocol correctness.
+                Recent work includes EduOS, a multi-school management system; AlFerid, a Quran center platform; and Nebula, a Rust blockchain devnet. I like problems where the data model and daily workflow both matter.
               </p>
               <p>
-                I am actively seeking remote opportunities, technical leadership roles, and ambitious freelance collaborations.
+                I&apos;m available for remote engineering roles and contract work.
               </p>
             </div>
 
@@ -235,14 +170,14 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-6 rounded-2xl p-5 border border-cyan-500/30 bg-cyan-50/70 dark:bg-gradient-to-r dark:from-cyan-950/20 dark:to-transparent backdrop-blur-md shadow-md"
+              className="case-card mt-6 rounded-2xl border p-5"
             >
               <div className="flex items-center gap-2 mb-2">
                 <Quote className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
-                <span className="font-mono text-xs text-cyan-600 dark:text-cyan-400 font-semibold">Core Principle</span>
+                <span className="font-mono text-xs text-cyan-600 dark:text-cyan-400 font-semibold">How I work</span>
               </div>
-              <p className="font-sans text-sm italic text-slate-800 dark:text-slate-300 leading-relaxed">
-                &ldquo;Clean architecture isn&apos;t a luxury — it&apos;s the difference between a system that scales gracefully and one that collapses under its own weight.&rdquo;
+              <p className="font-sans text-sm text-slate-800 dark:text-slate-300 leading-relaxed">
+                Start with the people using the system. Model the work they need to do, then choose the smallest architecture that supports it.
               </p>
             </motion.div>
 

@@ -1,10 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import LoadingScreen from "@/components/ui/LoadingScreen";
 import PageTransition from "@/components/ui/PageTransition";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import CustomCursor from "@/components/ui/CustomCursor";
@@ -16,22 +14,8 @@ export default function ClientLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (loading) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [loading]);
-
   return (
     <>
-      {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
       <ThemeProvider
         attribute="class"
         defaultTheme="dark"
